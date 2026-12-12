@@ -32,3 +32,16 @@
         SEO requires additional setup	      Built-in metadata support
         Backend needs separate setup	      Supports Route Handlers and Server Actions
         Manual optimization	                  Built-in optimization features
+
+3. Installing Next.js:
+-----------------------
+    You need Node.js installed on your system.
+
+    Create a new project: npx create-next-app@latest my-next-app or npx create-next-app@latest . (will create in same folder you are in)
+
+    Navigate into the project: cd my-next-app
+
+    Start the development server: npm run dev
+
+    Open your browser: http://localhost:3000
+
