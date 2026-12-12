@@ -1,36 +1,224 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Next.js Learning
+
+A beginner-friendly guide to learning **Next.js**, a React framework for building fast, scalable, and SEO-friendly web applications.
+
+This repository covers important Next.js concepts with simple explanations, project structure examples, practical code snippets, and hands-on implementations.
+
+## What You'll Learn
+
+- Introduction to Next.js and its architecture
+- Project setup and folder structure
+- File-based routing and dynamic routes
+- Pages, layouts, and nested layouts
+- Server Components and Client Components
+- Data fetching and API integration
+- Route Handlers and Server Actions
+- SSR, SSG, CSR, and ISR
+- Loading and error handling
+- Navigation and routing hooks
+- Authentication and authorization
+- Cookies and environment variables
+- Metadata and SEO optimization
+- Caching and revalidation
+- Image and font optimization
+- Middleware / Proxy
+- Next.js best practices
+
+## Prerequisites
+
+Basic knowledge of:
+
+- HTML and CSS
+- JavaScript (ES6+)
+- React.js
+- Components, Props, and State
+- React Hooks
+- API integration
 
 ## Getting Started
 
-First, run the development server:
+Create a Next.js application:
+
+```bash
+npx create-next-app@latest nextjs-learning
+```
+
+Navigate to the project:
+
+```bash
+cd nextjs-learning
+```
+
+Start the development server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Next.js Project Structure
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Next.js uses a file-system-based approach to organize applications. The App Router uses folders and special files to define routes, layouts, loading states, and error handling.
 
-## Learn More
+### 1. Basic Project Structure
 
-To learn more about Next.js, take a look at the following resources:
+```text
+nextjs-learning/
+│
+├── app/
+│   ├── layout.js
+│   ├── page.js
+│   ├── globals.css
+│   ├── loading.js
+│   ├── error.js
+│   ├── not-found.js
+│   │
+│   ├── about/
+│   │   └── page.js
+│   │
+│   └── contact/
+│       └── page.js
+│
+├── components/
+│   ├── Header.js
+│   ├── Footer.js
+│   └── Button.js
+│
+├── public/
+│   ├── images/
+│   └── icons/
+│
+├── lib/
+│   └── utils.js
+│
+├── next.config.js
+├── package.json
+└── README.md
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### 2. Important Folders and Files
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| Folder / File | Description |
+|---|---|
+| `app/` | Contains application routes and layouts |
+| `page.js` | Defines the UI for a route |
+| `layout.js` | Defines shared UI across routes |
+| `loading.js` | Displays loading UI |
+| `error.js` | Handles route-level errors |
+| `not-found.js` | Displays a 404 page |
+| `globals.css` | Global application styles |
+| `components/` | Reusable UI components |
+| `public/` | Static assets such as images and icons |
+| `lib/` | Utility functions and shared logic |
+| `next.config.js` | Next.js configuration |
+| `package.json` | Project dependencies and scripts |
 
-## Deploy on Vercel
+### 3. Routing Structure Example
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```text
+app/
+│
+├── page.js
+│
+├── about/
+│   └── page.js
+│
+├── contact/
+│   └── page.js
+│
+├── products/
+│   ├── page.js
+│   │
+│   └── [id]/
+│       └── page.js
+│
+└── dashboard/
+    ├── layout.js
+    ├── page.js
+    │
+    └── settings/
+        └── page.js
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+**Generated URLs:**
+
+| File | URL |
+|---|---|
+| `app/page.js` | `/` |
+| `app/about/page.js` | `/about` |
+| `app/contact/page.js` | `/contact` |
+| `app/products/page.js` | `/products` |
+| `app/products/[id]/page.js` | `/products/123` |
+| `app/dashboard/page.js` | `/dashboard` |
+| `app/dashboard/settings/page.js` | `/dashboard/settings` |
+
+### 4. Special Next.js Files
+
+Next.js provides special file conventions for different application features.
+
+| File | Purpose |
+|---|---|
+| `page.js` | Creates a route page |
+| `layout.js` | Creates a shared layout |
+| `template.js` | Creates a new layout instance during navigation |
+| `loading.js` | Handles loading UI |
+| `error.js` | Handles runtime errors |
+| `global-error.js` | Handles errors at the root layout level |
+| `not-found.js` | Handles not-found pages |
+| `route.js` | Creates API endpoints |
+| `default.js` | Fallback UI for parallel routes |
+| `middleware.js` / `proxy.js` | Request interception, depending on Next.js version |
+
+### 5. Example: Reusable Components
+
+Keep reusable components in a separate folder to maintain clean and organized code.
+
+```text
+components/
+│
+├── Header/
+│   ├── Header.js
+│   └── Header.module.css
+│
+├── Footer/
+│   ├── Footer.js
+│   └── Footer.module.css
+│
+└── Button/
+    ├── Button.js
+    └── Button.module.css
+```
+
+Example:
+
+```jsx
+// components/Header/Header.js
+
+import Link from "next/link";
+
+export default function Header() {
+  return (
+    <header>
+      <h2>My Website</h2>
+
+      <nav>
+        <Link href="/">Home</Link>
+        <Link href="/about">About</Link>
+      </nav>
+    </header>
+  );
+}
+```
+
+## Learning Resources
+
+- [Next.js Official Documentation](https://nextjs.org/docs)
+- [Next.js Learn](https://nextjs.org/learn)
+- [React Documentation](https://react.dev/learn)
+
+## Goal
+
+The goal of this repository is to build a strong understanding of Next.js fundamentals and gradually move towards advanced concepts through practical examples and projects.
+
+**Happy Learning! 🚀**
