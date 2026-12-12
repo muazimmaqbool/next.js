@@ -14,9 +14,9 @@ import React from 'react'
 */
 const Card = () => {
   return (
-    <div>
-        <h1>Card Component</h1>
-        <h5>Simple static component</h5>
+    <div className="card p-4 rounded shadow-md w-fit bg-gray-500">
+        <h1>Static Card</h1>
+        <small className="text-muted">Simple static component</small>
     </div>
   )
 }

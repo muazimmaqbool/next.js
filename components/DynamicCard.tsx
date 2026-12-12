@@ -13,9 +13,9 @@ type DynamicCardProps = {
 const DynamicCard = ({ title, description }: DynamicCardProps) => {
   // or const DynamicCard = (props: DynamicCardProps) => {... then use like this  <h1>{props.title}</h1> <p>{props.description}</p>
   return (
-    <div>
+    <div className="card p-4 rounded shadow-md w-fit bg-gray-900">
       <h1>{title}</h1>
-      <small>{description}</small>
+      <small className="text-gray-300">{description}</small>
     </div>
   );
 };
