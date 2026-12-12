@@ -5,8 +5,13 @@ export default function Home() {
   return (
     <div>
       <h1>Hello Next.js!</h1>
-      <Card />
-      <DynamicCard title="Dynamic Card Title" description="This is a dynamic card description." />
+
+          {/* static component */}
+      {/* <Card /> */}
+          {/* dynamic component */}
+      {/* <DynamicCard title="Dynamic Card Title" description="This is a dynamic card description." /> */}
+
+
     </div>
   );
 }
