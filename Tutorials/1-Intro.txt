@@ -1,5 +1,5 @@
 1. What is Next.js?
----------------------
+--------------------
     Next.js is a React framework used to build fast, scalable, and SEO-friendly web applications.
 
     React helps us build user interfaces, 
@@ -21,3 +21,14 @@
         Framework: A framework is a complete foundation or skeleton for building an entire application. 
                    It provides the overall architecture, enforces specific rules, and dictates how your project is structured.
     ]
+
+2. React vs Next.js:
+---------------------
+        React	                               Next.js
+        -------------------------------------------------------------------------------
+        UI library	                          React framework
+        Requires routing library	          Built-in file-based routing
+        Usually client-rendered	              Supports server and client rendering
+        SEO requires additional setup	      Built-in metadata support
+        Backend needs separate setup	      Supports Route Handlers and Server Actions
+        Manual optimization	                  Built-in optimization features
