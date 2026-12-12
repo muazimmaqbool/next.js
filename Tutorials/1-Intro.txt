@@ -45,3 +45,38 @@
 
     Open your browser: http://localhost:3000
 
+4. Next.js Project Structure:
+------------------------------
+    A typical Next.js App Router project looks like this:
+                    my-next-app/
+                    │
+                    ├── app/
+                    │   ├── layout.js
+                    │   ├── page.js
+                    │   ├── globals.css
+                    │   ├── about/
+                    │   │   └── page.js
+                    │   └── users/
+                    │       └── page.js
+                    │
+                    ├── components/
+                    │   ├── Header.js
+                    │   └── Footer.js
+                    │
+                    ├── public/
+                    │   └── images/
+                    │
+                    ├── lib/
+                    │   └── db.js
+                    │
+                    ├── next.config.js
+                    ├── package.json
+                    └── README.md
+
+
+    Important folders:
+        - app/: Contains routes, layouts, pages and route handlers.
+        - components/: Contains reusable UI components.
+        - public/: Stores static assets such as images and icons.
+        - lib/: Contains reusable utilities, database connections and helper functions.
+
