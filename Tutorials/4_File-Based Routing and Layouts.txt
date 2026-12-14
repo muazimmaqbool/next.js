@@ -59,3 +59,145 @@ Module 4 – File-Based Routing and Layouts  ---------- (This is one of the most
 
 4.3 What is layout.tsx?
 -----------------------
+    A layout is a shared UI structure that wraps multiple pages.
+
+    For example, most applications have:
+            - Header.
+            - Navigation.
+            - Sidebar.
+            - Footer.
+
+    Instead of writing these components on every page, we create a shared layout.
+
+    Root layout:
+                // src/app/layout.tsx
+
+                import type { Metadata } from "next";
+                import "./globals.css";
+
+                export const metadata: Metadata = {
+                    title: "My Next App",
+                    description: "Learning Next.js"
+                };
+
+                export default function RootLayout({ children }: LayoutProps<"/">) {
+                    return (
+                        <html lang="en">
+                            <body>
+                                {children}
+                            </body>
+                        </html>
+                    );
+                }
+        
+        The children prop represents the content that the layout wraps.
+
+4.4 Nested layouts:
+-------------------
+    Suppose we have an admin dashboard.
+    > We want all dashboard pages to share a sidebar, but public pages should not have that sidebar.
+
+    > We can create nested layouts:
+                    src/app/
+                        │
+                        ├── layout.tsx
+                        │
+                        ├── page.tsx
+                        │
+                        ├── dashboard/
+                        │   ├── layout.tsx
+                        │   ├── page.tsx
+                        │   │
+                        │   ├── users/
+                        │   │   └── page.tsx
+                        │   │
+                        │   └── settings/
+                        │       └── page.tsx
+
+
+    > Dashboard layout:
+            // app/dashboard/layout.tsx
+
+                export default function DashboardLayout({children}: {children: React.ReactNode}) {
+                    return (
+                        <div className="dashboard">
+                            <aside>
+                                Sidebar
+                            </aside>
+
+                            <main>
+                                {children}
+                            </main>
+                        </div>
+                    );
+                }
+
+            Now both /dashboard/users and /dashboard/settings share the same sidebar.
+
+
+4.5 Layout vs Page:
+-------------------
+        Layout	                                                     Page
+        ------------------------------------------------------------------------------------------
+        Shared UI structure	                                |        Route-specific UI
+        Wraps child routes	                                |        Displays route content
+        Preserves state during navigation when retained	    |        Changes according to route
+        Can be nested	                                    |        Required to expose a route
+
+4.6 Navigation using Link:
+--------------------------
+    Next.js provides the Link component for navigation.
+
+    Example:
+        import Link from "next/link";
+        export default function Header() {
+            return (
+                <nav>
+                    <Link href="/">Home</Link>
+                    <Link href="/about">About</Link>
+                    <Link href="/dashboard">Dashboard</Link>
+                </nav>
+            );
+        }
+
+    > Why use Link instead of a normal anchor?
+        The Link component supports client-side navigation and prefetching, helping provide faster navigation without a full browser reload in typical cases.
+
+4.7 Other special files:
+------------------------
+    Next.js provides special file conventions:
+            File	             Purpose
+            ---------------------------------------
+            page.tsx	    |    Displays a route
+            layout.tsx	    |    Shared layout
+            loading.tsx	    |    Loading UI
+            error.tsx	    |    Error boundary UI
+            not-found.tsx	|    404 UI
+            template.tsx	|    Layout-like UI that remounts on navigation
+            route.ts	    |    API endpoint / Route Handler
+            default.tsx	    |    Fallback for parallel route slots
+
+
+    Example loading file:
+        // app/dashboard/loading.tsx
+
+        export default function Loading() {
+            return <p>Loading dashboard...</p>;
+        }
+
+        Next.js can display this UI while the relevant route segment is loading.
+
+    Example not-found file:
+        // app/not-found.tsx
+
+        export default function NotFound() {
+            return <h1>404 - Page Not Found</h1>;
+        }
+
+
+    > Interview question: What is file-based routing in Next.js?
+
+      Answer: File-based routing is a routing system where routes are automatically generated based on folders and special files inside the app directory. 
+              For example, app/about/page.tsx creates the /about route.
+
+    Note: Official Docs: https://nextjs.org/learn/dashboard-app/creating-layouts-and-pages?utm_source=chatgpt.com
