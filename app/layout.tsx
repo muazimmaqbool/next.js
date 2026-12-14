@@ -7,6 +7,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import Link from "next/link";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -32,10 +33,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
      
       <body className="min-h-full flex flex-col">
          <nav className="bg-gray-800 text-white p-4 flex gap-4">
-        <a href="/">Home</a>|
-        <a href="/about">About</a>|
-        <a href="/contact">Contact</a>|
-        <a href="/contact/form">Form</a>
+          {/** using anchor tage here like this <a href="/">Home</a> : the pages will reload*/}
+        <Link href="/">Home</Link>|
+        <Link href="/about">About</Link>|
+        <Link href="/contact">Contact</Link>|
+        <Link href="/contact/form">Form</Link>
       </nav>
         <div className="outline outline-red-700 p-5">
           {/* the children represents all the other pages in the app */}
