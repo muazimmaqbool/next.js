@@ -1,0 +1,191 @@
+Module 3 – Components and JSX
+******************************
+
+3.1 What are components?
+------------------------
+    A component is a reusable and independent piece of UI.
+
+    For example, an application might contain:
+        - Header component.
+        - Sidebar component.
+        - Product card component.
+        - Footer component.
+
+    Instead of writing everything in one file, we divide the application into smaller components.
+
+    Example:
+        function Header() {
+            return <h1>My Application</h1>;
+        }
+
+    function Home() {
+        return (
+            <div>
+                <Header />
+                <p>Welcome to Next.js</p>
+            </div>
+        );
+    }
+
+    export default Home;
+
+    Here:
+        - Header is a component.
+        - Home is another component.
+        - Header is reused inside Home.
+
+3.2 What is JSX?
+----------------
+    JSX stands for JavaScript XML.
+
+    It allows us to write HTML-like syntax inside JavaScript or TypeScript.
+
+    Example: const heading = <h1>Hello Next.js</h1>;
+
+    JSX is converted into JavaScript instructions that React uses to create UI.
+
+    Important JSX rules:
+        1. Return a single parent element or Fragment.
+        2. Use className instead of class.
+        3. Use {} to insert JavaScript expressions.
+        4. Close all tags.
+        5. Component names should start with uppercase letters.
+
+    Example:
+        export default function Home() {
+        const username = "Muazim";
+
+        return (
+            <div className="container">
+                <h1>Welcome, {username}</h1>
+            </div>
+        );
+    }
+
+
+3.3 Components with props:
+--------------------------
+    Props allow us to pass data from a parent component to a child component.
+
+    Example:
+        interface UserCardProps {
+            name: string;
+            role: string;
+        }
+
+    //UserCard Component is used inside Home Component
+    function UserCard({ name, role }: UserCardProps) {
+        return (
+            <div>
+                <h2>{name}</h2>
+                <p>{role}</p>
+            </div>
+        );
+    }
+
+    export default function Home() {
+        return (
+            <UserCard
+                name="Muazim"
+                role="Software Engineer"
+            />
+        );
+    }
+
+
+    Understanding TypeScript here:
+                interface UserCardProps {
+                    name: string;
+                    role: string;
+                }
+
+    An interface defines the expected structure of an object.
+    Here:
+        - name: string means name must be a string.
+        - role: string means role must be a string.
+
+    function UserCard({ name, role }: UserCardProps)
+        This means the component receives props matching the UserCardProps interface.
+
+    If we pass a number instead of a string, TypeScript reports a type error.
+
+3.4 Rendering lists:
+--------------------
+    We use JavaScript's map() method to render multiple components.
+
+    interface User {
+        id: number;
+        name: string;
+    }
+
+    const users: User[] = [
+        { id: 1, name: "Muazim" },
+        { id: 2, name: "Ahmed" },
+        { id: 3, name: "Ali" }
+    ];
+
+    export default function Users() {
+        return (
+            <div>
+                {users.map((user) => (
+                    <div key={user.id}>
+                        {user.name}
+                    </div>
+                ))}
+            </div>
+        );
+    }
+
+
+    What is key?
+        React uses keys to identify list elements between renders.
+        Keys help React understand which elements were added, removed, or updated.
+        Use unique and stable IDs instead of array indexes whenever possible.
+
+3.5 Conditional rendering:
+--------------------------
+        We can conditionally render UI using JavaScript conditions.
+
+        interface Props {
+            isLoggedIn: boolean;
+        }
+
+        export default function Home({ isLoggedIn }: Props) {
+            return (
+                <div>
+                    {isLoggedIn ? (
+                        <h1>Welcome back!</h1>
+                    ) : (
+                        <h1>Please login</h1>
+                    )}
+                </div>
+            );
+        }
+
+        We can also use logical AND:
+            {isLoggedIn && <h1>Welcome back!</h1>}
+
+
+3.6 Reusable component architecture:
+------------------------------------
+        A good application separates reusable components from route-specific components.
+
+        Example:
+        src/
+            app/
+                dashboard/
+                    page.tsx
+
+            components/
+                Header.tsx
+                Sidebar.tsx
+                Button.tsx
+                UserCard.tsx
+
+
+        Important: Components are not necessarily client-side components. 
+                    In Next.js App Router, components are Server Components by default unless marked otherwise.
+                    We'll understand this in Module 5.
+
+    -> Interview question: What is the difference between props and state?
+        Ans: Props are used to pass data from parent to child components, while state is used to manage data that can change over time within a component.

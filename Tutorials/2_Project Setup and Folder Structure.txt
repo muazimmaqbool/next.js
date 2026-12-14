@@ -1,0 +1,166 @@
+Module 2 – Project Setup and Folder Structure
+*********************************************
+
+2.1 Prerequisites:
+------------------
+    Before creating a Next.js project, make sure you understand:
+        - HTML and CSS.
+        - JavaScript (ES6+).
+        - React components.
+        - Props and state.
+        - Basic TypeScript.
+
+    You should also have Node.js installed.
+
+    The current Next.js documentation recommends Node.js 20.9 or later for the App Router course. 
+
+2.2 Create a Next.js project:
+-----------------------------
+    Open your terminal and execute: npx create-next-app@latest my-next-app or npx create-next-app@latest . (will create app in the same folder)
+
+    The CLI will ask some configuration questions.
+    > Recommended choices:
+        Configuration	  Choice
+        -----------------------------
+        TypeScript	        Yes
+        ESLint	            Yes
+        Tailwind CSS	    Yes, optional
+        src/ directory	    Yes
+        App Router	        Yes
+        Import alias	    @/*
+
+    > Move into your project: cd my-next-app
+
+    > Start the development server: npm run dev
+
+    > Open: http://localhost:3000
+
+    > Other useful commands:
+        npm run build
+        npm run start
+        npm run lint
+
+        - dev: Starts the development server.
+        - build: Creates an optimized production build.
+        - start: Runs the production server after building.
+        - lint: Runs the configured linting script, if available.
+
+2.3 Understanding folder structure:
+-----------------------------------
+    A typical project structure:
+        my-next-app/
+        │
+        ├── public/
+        │   ├── images/
+        │   └── favicon.ico
+        │
+        ├── src/
+        │   ├── app/
+        │   │   ├── layout.tsx
+        │   │   ├── page.tsx
+        │   │   ├── globals.css
+        │   │   └── favicon.ico
+        │   │
+        │   ├── components/
+        │   │   ├── Header.tsx
+        │   │   └── Footer.tsx
+        │   │
+        │   ├── lib/
+        │   │   └── utils.ts
+        │   │
+        │   └── types/
+        │       └── index.ts
+        │
+        ├── .env.local
+        ├── next.config.ts
+        ├── tsconfig.json
+        ├── package.json
+        └── node_modules/
+
+
+        Let's understand each folder.
+
+    1. public/ : Stores static assets such as images, icons, and other files.
+
+                Example: public/images/logo.png
+
+                Use it in your component:
+                    export default function Home() {
+                        return (
+                            <img src="/images/logo.png" alt="Logo" />
+                        );
+                    }
+
+
+            > For optimized images, Next.js provides the Image component:
+                import Image from "next/image";
+                export default function Home() {
+                    return (
+                        <Image
+                        src="/images/logo.png"
+                        alt="Logo"
+                        width={200}
+                        height={100}
+                        />
+                    );
+                }
+
+
+    2. src/app/ : This is the main directory when using the App Router.
+
+                It contains:
+                    - Pages.
+                    - Layouts.
+                    - Loading UI.
+                    - Error handling.
+                    - Route handlers.
+                    - Other route-related files.
+
+    3. components/ : Stores reusable UI components.
+
+                    Examples:
+                        - Header.
+                        - Footer.
+                        - Button.
+                        - Modal.
+                        - Card.
+                        - Input.
+
+    4. lib/ : Stores reusable application logic.
+            Examples:
+                - Database connection.
+                - API utilities.
+                - Authentication helpers.
+                - Data fetching functions.
+
+    5. types/ : Stores reusable TypeScript types and interfaces.
+
+                Example:
+                    export interface User {
+                        id: string;
+                        name: string;
+                        email: string;
+                    }
+
+
+    6. package.json : Contains project dependencies and scripts.
+
+    7. tsconfig.json : Contains TypeScript compiler configuration.
+
+    8. next.config.ts : Contains Next.js configuration.
+
+
+    2.4 What is the src directory?
+        Next.js allows us to keep application source code inside src/.
+            For example:
+                        src/
+                        app/
+                        components/
+                        lib/
+                        hooks/
+                        types/
+
+        It is optional. Both app/ and src/app/ are supported.
+
+    -> Interview question: Why do we use the public folder?
+        The public folder stores static assets that can be accessed directly using their paths, such as /images/logo.png.
