@@ -1,3 +1,9 @@
+//this file defines your whole layout
+/*
+->it's like a skeleton and inside it all the other pages render basically run/display
+->Try adding nav inside body and change pages the nav will stau still same in all the pages and render the {children} prop inside an div and give the div border/outline
+-> you will see contact inside border/outline getting changed
+*/
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
@@ -23,7 +29,19 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+     
+      <body className="min-h-full flex flex-col">
+         <nav className="bg-gray-800 text-white p-4 flex gap-4">
+        <a href="/">Home</a>|
+        <a href="/about">About</a>|
+        <a href="/contact">Contact</a>|
+        <a href="/contact/form">Form</a>
+      </nav>
+        <div className="outline outline-red-700 p-5">
+          {/* the children represents all the other pages in the app */}
+          {children}
+        </div>
+        </body>
     </html>
   );
 }
