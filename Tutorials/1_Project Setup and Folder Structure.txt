@@ -1,2 +1,46 @@
 Module 2 – Project Setup and Folder Structure
 *********************************************
+
+2.1 Prerequisites:
+------------------
+    Before creating a Next.js project, make sure you understand:
+        - HTML and CSS.
+        - JavaScript (ES6+).
+        - React components.
+        - Props and state.
+        - Basic TypeScript.
+
+    You should also have Node.js installed.
+
+    The current Next.js documentation recommends Node.js 20.9 or later for the App Router course. 
+
+2.2 Create a Next.js project
+----------------------------
+    Open your terminal and execute: npx create-next-app@latest my-next-app or npx create-next-app@latest . (will create app in the same folder)
+
+    The CLI will ask some configuration questions.
+    > Recommended choices:
+        Configuration	  Choice
+        -----------------------------
+        TypeScript	        Yes
+        ESLint	            Yes
+        Tailwind CSS	    Yes, optional
+        src/ directory	    Yes
+        App Router	        Yes
+        Import alias	    @/*
+
+    > Move into your project: cd my-next-app
+
+    > Start the development server: npm run dev
+
+    > Open: http://localhost:3000
+
+    > Other useful commands:
+        npm run build
+        npm run start
+        npm run lint
+
+        - dev: Starts the development server.
+        - build: Creates an optimized production build.
+        - start: Runs the production server after building.
+        - lint: Runs the configured linting script, if available.
