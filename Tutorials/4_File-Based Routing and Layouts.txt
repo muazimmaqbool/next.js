@@ -1,0 +1,52 @@
+Module 4 – File-Based Routing and Layouts  ---------- (This is one of the most important concepts in Next.js.)
+****************************************************
+
+4.1 What is file-based routing?
+-------------------------------
+    In traditional React applications, we often use React Router to define routes.
+
+    Example:
+        <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/about" element={<About />} />
+            <Route path="/contact" element={<Contact />} />
+        </Routes>
+
+    > In Next.js, routes are automatically created based on the folder and file structure. 
+    > This is called file-based routing.
+    > We don't need to manually define every route.
+
+4.2 Creating routes in Next.js:
+-------------------------------
+    Consider this folder structure:
+                        src/app/
+                            │
+                            ├── page.tsx
+                            │
+                            ├── about/
+                            │   └── page.tsx
+                            │
+                            ├── contact/
+                            │   └── page.tsx
+                            │
+                            └── dashboard/
+                                └── page.tsx
+
+    The routes will be:
+                    File	                                 URL
+                    -------------------------------------------------------
+                    app/page.tsx	              |          /
+                    app/about/page.tsx	          |          /about
+                    app/contact/page.tsx	      |          /contact
+                    app/dashboard/page.tsx	      |          /dashboard
+
+    Example:
+        // src/app/about/page.tsx
+
+        export default function About() {
+                                return <h1>About Page</h1>;
+                        }
+
+        Open: http://localhost:3000/about
+                                
+              > Next.js automatically displays the About page.
