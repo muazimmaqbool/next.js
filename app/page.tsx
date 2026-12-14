@@ -11,6 +11,7 @@ export default function Home() {
           {/* dynamic component */}
       {/* <DynamicCard title="Dynamic Card Title" description="This is a dynamic card description." /> */}
 
+      
     </div>
   );
 }

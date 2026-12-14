@@ -16,6 +16,7 @@ Module 4 – File-Based Routing and Layouts  ---------- (This is one of the most
     > This is called file-based routing.
     > We don't need to manually define every route.
 
+
 4.2 Creating routes in Next.js:
 -------------------------------
     Consider this folder structure:
@@ -50,3 +51,11 @@ Module 4 – File-Based Routing and Layouts  ---------- (This is one of the most
         Open: http://localhost:3000/about
                                 
               > Next.js automatically displays the About page.
+
+    ->Important:
+        Next.js uses the 'page.tsx' naming convention in the App Router to separate publicly accessible routes from regular components, 
+        and it uses a lowercase 'p' to guarantee consistency across different operating systems.
+
+
+4.3 What is layout.tsx?
+-----------------------
