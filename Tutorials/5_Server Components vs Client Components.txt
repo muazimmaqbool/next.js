@@ -78,7 +78,7 @@ Module 5 – Server Components vs Client Components  ----------(This is one of t
         Handles the click event and updates the state.
 
         Without "use client", we cannot use client-only React features such as useState in this component.
-        
+
 
 5.3 Server vs Client Components:
 --------------------------------
@@ -95,3 +95,65 @@ Module 5 – Server Components vs Client Components  ----------(This is one of t
     Important interview concept: 
         Client Components are not rendered exclusively in the browser. 
         Next.js can pre-render them on the server for the initial page load. They are then hydrated in the browser to become interactive.
+
+
+5.4 Can Server Components and Client Components work together?
+--------------------------------------------------------------
+    Yes. In fact, this is the recommended approach.
+
+    Consider an e-commerce product page.
+        - Product information comes from the database.
+        - Add to Cart needs a click event.
+        - Product reviews can be fetched on the server.
+
+    We can divide it into separate components.
+        ProductPage (Server Component)
+        │
+        ├── ProductDetails (Server Component)
+        │
+        ├── ProductReviews (Server Component)
+        │
+        └── AddToCartButton (Client Component)
+
+
+    Example:
+        // app/products/page.tsx
+
+        import AddToCartButton from "./AddToCartButton";
+
+        export default function ProductPage() {
+            const product = {
+                id: 1,
+                name: "Laptop",
+                price: 50000
+            };
+
+            return (
+                <div>
+                    <h1>{product.name}</h1>
+                    <p>Price: {product.price}</p>
+                    <AddToCartButton />
+                </div>
+            );
+        }
+
+
+    Client component:
+        // app/products/AddToCartButton.tsx
+
+        "use client";
+
+        export default function AddToCartButton() {
+            const handleAddToCart = () => {
+                alert("Product added to cart");
+            };
+
+            return (
+                <button onClick={handleAddToCart}>
+                    Add to Cart
+                </button>
+            );
+        }
+
+
+    Here, the product page remains a Server Component, while only the button needs to be interactive.
