@@ -157,3 +157,52 @@ Module 5 – Server Components vs Client Components  ----------(This is one of t
 
 
     Here, the product page remains a Server Component, while only the button needs to be interactive.
+
+
+5.5 Important: Server-to-Client component communication:
+--------------------------------------------------------
+    Server Components can render Client Components and pass serializable props to them.
+
+    Example:
+    Server Component:
+
+        import Counter from "./Counter";
+
+        export default function Page() {
+            return <Counter initialCount={10} />;
+        }
+
+
+    Client Component:
+        "use client";
+        import { useState } from "react";
+
+        export default function Counter({initialCount}: {initialCount: number;}) {
+        const [count, setCount] = useState(initialCount);
+            return (
+                <button onClick={() => setCount(count + 1)}>
+                    Count: {count}
+                </button>
+            );
+        }
+
+
+    What does serializable mean?
+        > `It means the data must be representable across the Server/Client boundary using the supported React serialization format.
+        > `Plain objects, strings, numbers, arrays and booleans are common examples.
+        > `Do not pass ordinary server functions as props to Client Components. Server Actions are a special supported exception.
+
+
+5.6 Common mistake: Using "use client" everywhere:
+--------------------------------------------------
+    Avoid marking the entire application as a Client Component.
+
+    Why?
+        - More JavaScript can be sent to the browser.
+        - You lose some benefits of Server Components.
+        - Server-only logic becomes harder to organize.
+        - You may increase the client-side bundle size.
+
+    Best practice: Keep components as Server Components by default. Add "use client" only where interactivity is required.
+
+Official reading: https://nextjs.org/learn/react-foundations/server-and-client-components?utm_source=chatgpt.com
