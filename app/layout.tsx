@@ -37,7 +37,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Link href="/">Home</Link>|
         <Link href="/about">About</Link>|
         <Link href="/contact">Contact</Link>|
-        <Link href="/contact/form">Form</Link>
+        <Link href="/contact/form">Form</Link> |
+        <Link href={"/dashboard"}>Dashboard</Link>
       </nav>
         <div className="outline outline-red-700 p-5">
           {/* the children represents all the other pages in the app */}
