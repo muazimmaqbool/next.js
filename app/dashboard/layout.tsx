@@ -1,5 +1,6 @@
 import Link from "next/link";
 
+// Now both /dashboard/users and /dashboard/settings share the same navbar defined here.
 export default function DashboardLayout({
   children,
 }: {
