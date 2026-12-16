@@ -1,6 +1,18 @@
 Module 5 – Server Components vs Client Components  ----------(This is one of the most important Next.js concepts, especially if you already know React.)
 *************************************************
 
+Extra:
+    > Server-Side Rendering (SSR) builds the full HTML page on the server for each request before sending it to the browser, 
+    > Client-Side Rendering (CSR) sends a mostly empty HTML shell and uses JavaScript in the browser to fetch data and build the page
+
+
+    How They Work:
+        > SSR: The server gathers data, renders the complete HTML, and sends it over. The user sees content right away, and 
+               JavaScript "hydrates" the page to add interactivity. Common tools include Next.js, Nuxt, SvelteKit, and Remix.
+
+        > CSR: The server sends minimal HTML and JavaScript bundles. The browser downloads the scripts, calls APIs, and renders the UI locally.
+               Common tools include single-page apps built with React, Vue, or Angular.
+
 5.1 What are Server Components?
 -------------------------------
     Server Components are React components that execute on the server.
