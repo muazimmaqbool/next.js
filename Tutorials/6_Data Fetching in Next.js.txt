@@ -1,0 +1,15 @@
+Module 6 – Data Fetching in Next.js
+***********************************
+
+Data fetching means retrieving information from an external source, such as:
+    - Backend APIs.
+    - Databases.
+    - Third-party services.
+    - CMS platforms.
+    
+Since you already work with React and Node.js, think of this as connecting your frontend to backend APIs.
+
+
+6.1 Data fetching in traditional React:
+---------------------------------------
+

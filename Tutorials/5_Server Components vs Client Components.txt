@@ -24,6 +24,13 @@ Important:
 
     -> Remember: when user is interacting with the page use client side rendering and when user is not interacting with the page use server side rendering
 
+    -> See examples inside 'csr_ssr' folder:
+        i have made an page there which i convert to CSR
+
+        Note: then i made only button part of the component as CSR by creating button component inside /components folder and i have made button as Client side
+
+    ->Note: Never make whole page as Client Side only make interactive portions of the page as client side
+
 5.1 What are Server Components?
 -------------------------------
     Server Components are React components that execute on the server.
