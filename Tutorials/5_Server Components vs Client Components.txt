@@ -1,0 +1,97 @@
+Module 5 – Server Components vs Client Components  ----------(This is one of the most important Next.js concepts, especially if you already know React.)
+*************************************************
+
+5.1 What are Server Components?
+-------------------------------
+    Server Components are React components that execute on the server.
+    In Next.js App Router, components are Server Components by default.
+
+    Example:
+        // app/page.tsx
+
+        export default function Home() {
+            return (
+                <div>
+                <h1>Welcome to Next.js</h1>
+                </div>
+            );
+        }
+
+    This component runs as a Server Component because we haven't added "use client".
+
+    Why do we use Server Components?
+        1. They allow us to fetch data directly from databases and APIs on the server.
+        2. They keep server-side logic away from the browser.
+        3. They can reduce the amount of JavaScript sent to the client.
+        4. They are useful for SEO-friendly content.
+        5. They allow us to access private resources securely, provided secrets and authorization are handled correctly.
+
+
+5.2 What are Client Components?
+-------------------------------
+    Client Components are components that need browser-side functionality and interactivity.
+
+    Examples:
+        - Buttons with click handlers.
+        - Search inputs.
+        - Forms with interactive validation.
+        - Dropdowns.
+        - Modals.
+        - Components using React hooks.
+
+    To create a Client Component, we add: "use client";
+
+    This directive must appear at the top of the file, before imports.
+    Example:
+        // app/components/Counter.tsx
+
+        "use client";
+
+        import { useState } from "react";
+
+        export default function Counter() {
+        const [count, setCount] = useState(0);
+
+        return (
+                <div>
+                    <h2>Count: {count}</h2>
+
+                    <button onClick={() => setCount(count + 1)}>
+                        Increase
+                    </button>
+                </div>
+            );
+        }
+
+    Explanation:
+        "use client";
+
+        Tells Next.js that this module belongs to the client-side component graph.
+
+        const [count, setCount] = useState(0);
+            - count stores the current value.
+            - setCount updates the value.
+            - useState manages component state.
+
+        onClick={() => setCount(count + 1)}
+
+        Handles the click event and updates the state.
+
+        Without "use client", we cannot use client-only React features such as useState in this component.
+        
+
+5.3 Server vs Client Components:
+--------------------------------
+    Server Components	                     Client Components
+    ----------------------------------------------------------------------
+    Execute on the server	             |   Can execute on the server during initial rendering and in the browser
+    Default in App Router	             |   "Require ""use client"""
+    Can directly access server resources |	 Cannot directly access server-only resources
+    Cannot use useState or useEffect	 |   Can use React hooks
+    Cannot use browser APIs	             |   Can use browser APIs
+    Cannot have browser event handlers	 |   Can have event handlers
+    Good for data fetching	             |   Good for interactivity
+
+    Important interview concept: 
+        Client Components are not rendered exclusively in the browser. 
+        Next.js can pre-render them on the server for the initial page load. They are then hydrated in the browser to become interactive.
