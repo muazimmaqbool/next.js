@@ -30,7 +30,8 @@ export default function  TestPage(){
             {/* <button onClick={()=>{alert("Button Clicked")}}>Click Me</button> */}
 
              {/* Now we can remove the 'use client' on top */}
-            <Button/>
+
+            <Button/> {/* in this component only this imported Button component is client component */}
         </div>
     )
 }
