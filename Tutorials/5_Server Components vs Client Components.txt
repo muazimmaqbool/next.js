@@ -17,10 +17,12 @@ Important:
                Here server sends empty 'html' i.e server send body/root element which is empty and server also send 'js' file, then that js file on the 
                client's browser hydrates 'html' file with all elements like Img, input elements, divs etc
 
-    -> Next.js uses both client side and server side rendering
+    -> Next.js uses both client side and server side rendering and by default it uses server side rendering
 
     -> we use CSR when user is not interacting with the page eg reading blogs, etc
     -> when user interacts with the page we will use SSR
+
+    -> Remember: when user is interacting with the page use client side rendering and when user is not interacting with the page use server side rendering
 
 5.1 What are Server Components?
 -------------------------------
