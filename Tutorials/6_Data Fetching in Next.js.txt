@@ -148,3 +148,30 @@ Since you already work with React and Node.js, think of this as connecting your 
         Keep database logic in server-only modules and enforce authorization before returning private data.
 
     
+6.4 Fetching multiple APIs in parallel:
+---------------------------------------
+    > Suppose we need to fetch:
+        - User information.
+        - User posts.
+        - User comments.
+
+    > A common mistake is executing requests sequentially.
+        const users = await fetch("/api/users");
+        const posts = await fetch("/api/posts");
+        const comments = await fetch("/api/comments");
+
+        Here each request waits for the previous one.
+
+    > Instead, use Promise.all() if the requests are independent.
+        const [users, posts, comments] = await Promise.all([
+            fetch("https://example.com/api/users"),
+            fetch("https://example.com/api/posts"),
+            fetch("https://example.com/api/comments")
+        ]);
+
+    > What is Promise.all()?
+        It executes multiple promises concurrently and resolves when all promises resolve. It rejects if any of them rejects.
+        Use it when the requests do not depend on each other.
+
+
+    
