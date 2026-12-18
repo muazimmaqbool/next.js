@@ -27,4 +27,41 @@ Module 7 – Client-Side Interactivity
         > TypeScript: useState<number>(0)
             Here, number is the generic type argument. It tells TypeScript that the state should contain a number.
 
-        
+
+7.2 Using useEffect:
+--------------------
+    useEffect is used to synchronize a component with external systems.
+
+    For example:
+        - Browser event listeners.
+        - Subscriptions.
+        - Timers.
+        - Third-party libraries.
+
+    Example:
+        "use client";
+
+        import { useEffect, useState } from "react";
+
+        export default function Clock() {
+            const [time, setTime] = useState("");
+
+            useEffect(() => {
+                const updateTime = () => {
+                    setTime(new Date().toLocaleTimeString());
+                };
+
+                updateTime();
+
+                const interval = setInterval(updateTime, 1000);
+
+                return () => clearInterval(interval);
+            }, []);
+
+            return <h1>{time}</h1>;
+        }
+
+    Important:
+        - useEffect runs on the client.
+        - The empty dependency array means the effect runs after the initial mount.
+        - The cleanup function clears the interval when the component unmounts.
