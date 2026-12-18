@@ -1,0 +1,30 @@
+Module 7 – Client-Side Interactivity
+************************************
+    Although Next.js supports Server Components, we still need Client Components for interactive functionality.
+    Let's understand how to build interactive UI.
+
+7.1 Using useState:
+-------------------
+    useState allows us to manage component state.
+    Example:
+        "use client";
+        import { useState } from "react";
+
+        export default function Counter() {
+            const [count, setCount] = useState<number>(0);
+
+            return (
+                <div>
+                    <h1>{count}</h1>
+
+                    <button onClick={() => setCount(count + 1)}>
+                        Increment
+                    </button>
+                </div>
+            );
+        }
+
+        > TypeScript: useState<number>(0)
+            Here, number is the generic type argument. It tells TypeScript that the state should contain a number.
+
+        
