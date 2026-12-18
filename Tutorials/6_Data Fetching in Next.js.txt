@@ -174,4 +174,49 @@ Since you already work with React and Node.js, think of this as connecting your 
         Use it when the requests do not depend on each other.
 
 
-    
+6.5 Loading UI:
+---------------
+    We can create a loading.tsx file.
+        // app/users/loading.tsx
+
+        export default function Loading() {
+            return <h2>Loading users...</h2>;
+        }
+
+    Next.js uses this as a loading fallback for the route segment while content is loading.
+
+
+6.6 Error handling:
+-------------------
+    Create an error.tsx file:
+        "use client";
+
+        interface ErrorProps {
+            error: Error & { digest?: string };
+            reset: () => void;
+        }
+
+        export default function ErrorPage({error,reset}: ErrorProps) {
+            return (
+                <div>
+                    <h2>Something went wrong!</h2>
+
+                    <p>{error.message}</p>
+
+                    <button onClick={() => reset()}>
+                        Try Again
+                    </button>
+                </div>
+            );
+        }
+
+
+    TypeScript explanation:
+        > reset: () => void;
+            This describes a function that takes no arguments and returns nothing.
+
+        > Error & { digest?: string }
+            The & symbol is an intersection type. It combines the standard Error type with an optional digest property.
+
+        > ? means the property is optional.
+            Note: Error boundaries do not catch every possible error. For example, errors in event handlers need separate handling.
