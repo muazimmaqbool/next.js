@@ -138,3 +138,20 @@ Module 7 – Client-Side Interactivity
         router.prefetch()	 |   Prefetch a route
         
         > Use useRouter from next/navigation when working with the App Router.
+
+
+7.5 When should we use Client Components?
+-----------------------------------------
+    Use Client Components when you need:
+        - State management.
+        - Event handlers.
+        - React hooks.
+        - Browser storage.
+        - Browser APIs.
+        - Interactive forms.
+        - Dynamic UI updates.
+
+    
+->Interview question: Can we use useEffect in Server Components?
+  Answer:
+    No. useEffect is a client-side React hook. If a component needs it, we should make that component a Client Component using "use client".
