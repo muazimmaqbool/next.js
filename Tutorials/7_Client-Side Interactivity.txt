@@ -65,3 +65,76 @@ Module 7 – Client-Side Interactivity
         - useEffect runs on the client.
         - The empty dependency array means the effect runs after the initial mount.
         - The cleanup function clears the interval when the component unmounts.
+
+
+7.3 Handling forms:
+-------------------
+    Example:
+
+        "use client";
+        import { useState } from "react";
+
+        export default function LoginForm() {
+            const [email, setEmail] = useState("");
+
+            const handleSubmit = () => {
+                console.log(email);
+            };
+
+            return (
+                <form
+                    onSubmit={(e) => {
+                        e.preventDefault();
+                        handleSubmit();
+                    }}
+                >
+                    <input
+                        type="email"
+                        value={email}
+                        onChange={(e) => setEmail(e.target.value)}
+                        placeholder="Enter email"
+                    />
+
+                    <button type="submit">Login</button>
+                </form>
+            );
+        }
+
+        This works just like React.
+
+
+7.4 Client-side navigation with useRouter:
+------------------------------------------
+    > Sometimes we want to navigate programmatically after an operation.
+
+      For example, after login, redirect the user to the dashboard:
+        "use client";
+        import { useRouter } from "next/navigation";
+
+        export default function Login() {
+            const router = useRouter();
+
+            const handleLogin = () => {
+                // Perform login operation
+                ...
+                ...
+                router.push("/dashboard");
+            };
+
+            return (
+                <button onClick={handleLogin}>
+                    Login
+                </button>
+            );
+        }
+
+    -> Other useful router methods:
+        Method	                 Purpose
+        -------------------------------------
+        router.push()	     |   Navigate to another route
+        router.replace()	 |   Navigate without adding a history entry
+        router.back()	     |   Go to the previous page
+        router.refresh()	 |   Request a refresh of the current route
+        router.prefetch()	 |   Prefetch a route
+        
+        > Use useRouter from next/navigation when working with the App Router.
