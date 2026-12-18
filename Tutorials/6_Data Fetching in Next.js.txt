@@ -220,3 +220,38 @@ Since you already work with React and Node.js, think of this as connecting your 
 
         > ? means the property is optional.
             Note: Error boundaries do not catch every possible error. For example, errors in event handlers need separate handling.
+
+
+6.7 Caching and revalidation:
+-----------------------------
+    This is an important Next.js topic.
+
+        Suppose we fetch product information.
+            > If product information rarely changes, we may want to cache it.
+            > If product information changes frequently, we may want fresh data.
+            > Next.js provides caching and revalidation mechanisms.
+
+        > Example using time-based revalidation:
+                const response = await fetch(
+                "https://example.com/api/products",
+                    {
+                        next: {
+                            revalidate: 60
+                        }
+                    }
+                );
+            
+            This configures the data cache to revalidate after 60 seconds.
+
+        > Example requesting uncached data:
+                const response = await fetch(
+                    "https://example.com/api/products",
+                    {
+                        cache: "no-store"
+                    }
+                );
+
+            This opts out of the Next.js Data Cache for that fetch.
+
+        > Important: Next.js caching behavior has evolved across versions. Do not assume every fetch is cached by default. 
+                     Explicitly configure caching when your application requires particular behavior.
