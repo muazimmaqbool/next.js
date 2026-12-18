@@ -276,3 +276,5 @@ Since you already work with React and Node.js, think of this as connecting your 
         In traditional React, we commonly fetch data inside Client Components using useEffect and state. 
         In Next.js, we can fetch data directly inside asynchronous Server Components, which reduces unnecessary client-side logic 
                     and keeps server-side operations on the server.
+
+-> Official reading: https://nextjs.org/learn/dashboard-app/fetching-data?utm_source=chatgpt.com
