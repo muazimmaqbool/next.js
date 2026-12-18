@@ -123,3 +123,28 @@ Since you already work with React and Node.js, think of this as connecting your 
                 - API keys and server-side credentials can remain private.
                 - We can fetch directly from databases.
                 - We avoid unnecessary client-side fetching for initial content.
+
+
+6.3 Fetching data directly from a database:
+-------------------------------------------
+    In a full-stack Next.js application, we don't always need to create an API endpoint just to fetch database data.
+    For example:
+        // app/users/page.tsx
+
+        import { getUsers } from "@/lib/users";
+        export default async function UsersPage() {
+            const users = await getUsers();
+
+            return (
+                <div>
+                    {users.map(user => (
+                        <p key={user.id}>{user.name}</p>
+                    ))}
+                </div>
+            );
+        }
+
+        The getUsers function can query the database directly on the server.
+        Keep database logic in server-only modules and enforce authorization before returning private data.
+
+    
