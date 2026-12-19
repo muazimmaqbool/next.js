@@ -8,6 +8,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Link from "next/link";
+import GetCurrentRoute from "@/components/GetCurrentRoute";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -25,6 +26,7 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
+
   return (
     <html
       lang="en"
@@ -42,6 +44,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Link href="/csr_ssr">CSR and SSR</Link> |
         <Link href="/users">Users</Link>
       </nav>
+       {/* <p>Current path/route: <GetCurrentRoute/></p> */}
         <div className="outline outline-red-700 p-5">
           {/* the children represents all the other pages in the app */}
           {children}

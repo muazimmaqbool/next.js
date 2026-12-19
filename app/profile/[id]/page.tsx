@@ -3,6 +3,8 @@ import BackButton from "@/components/BackButton";
 type profilePageProps = {
   params: Promise<{ id: number }>;
 };
+
+//route is simple: /profile/{id}
 export default async function UserProfilePage({ params }: profilePageProps) {
   const { id } = await params;
   // console.log("id received:",id)
