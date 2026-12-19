@@ -1,0 +1,16 @@
+Module 9 – Server Actions
+*************************
+Server Actions allow us to execute server-side functions from Client Components and forms.
+They are especially useful for data mutations.
+Examples:
+    - Creating a user.
+    - Updating a profile.
+    - Deleting a product.
+    - Submitting a contact form.
+    - Creating an AI interview report.
+
+
+9.1 What are Server Actions?
+----------------------------
+    A Server Action is an asynchronous server-side function marked with the "use server" directive.
+    It allows us to perform operations on the server without manually creating a separate API endpoint for every form submission.
