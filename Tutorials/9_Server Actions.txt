@@ -14,3 +14,22 @@ Examples:
 ----------------------------
     A Server Action is an asynchronous server-side function marked with the "use server" directive.
     It allows us to perform operations on the server without manually creating a separate API endpoint for every form submission.
+
+
+9.2 Creating a Server Action:
+-----------------------------
+    > Create this file: src/app/actions.ts
+
+    > Code:
+        "use server";
+
+        export async function createUser(formData: FormData) {
+
+            const name = formData.get("name");
+
+            console.log("Creating user:", name);
+
+            // Save user in database here
+        }
+
+        The "use server" directive tells Next.js that this function must execute on the server.
