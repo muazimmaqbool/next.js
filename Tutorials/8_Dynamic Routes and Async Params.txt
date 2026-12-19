@@ -7,3 +7,21 @@ Module 8 – Dynamic Routes and Async Params
                 /products/3
 
     > Instead of creating separate folders for every product, we create one dynamic route.
+
+
+8.1 Creating dynamic routes:
+----------------------------
+    -> Folder structure:
+        src/app/
+        │
+        └── products/
+            └── [id]/
+                └── page.tsx
+
+
+    -> Here: [id] : 
+        represents a dynamic route segment.
+        The route will match:
+            /products/1
+            /products/2
+            /products/100
