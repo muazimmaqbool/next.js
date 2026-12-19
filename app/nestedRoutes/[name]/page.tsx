@@ -25,3 +25,13 @@ export default async function StuentsList({ params }: studentsPageProps) {
     </div>
   )
 }
+/*
+->Difference between toLowerCase() and toLocaleLowerCase():
+    In JavaScript, toLowerCase() converts strings using standard, language-independent Unicode rules, 
+                   whereas toLocaleLowerCase() converts strings using locale-specific case mappings.
+
+    Note: For English and most other languages, both methods return the exact same result. 
+          However, for languages with unique capitalization rules such as: Turkish, Azeri, or Lithuanian—the outputs differ.
+
+
+*/
