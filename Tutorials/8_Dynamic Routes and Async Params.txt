@@ -71,3 +71,39 @@ Module 8 – Dynamic Routes and Async Params
     -> If you need a number: 
             const productId = Number(id);
         You should also validate the converted value.
+
+
+8.3 Dynamic routes with API fetching:
+-------------------------------------
+    Let's fetch product information based on the ID.
+        interface Product {
+            id: number;
+            title: string;
+            price: number;
+        }
+
+        interface PageProps {
+            params: Promise<{id: string;}>;
+        }
+
+        export default async function ProductPage({params}: PageProps) {
+
+            const { id } = await params;
+
+            const response = await fetch(
+                `https://dummyjson.com/products/${id}`
+            );
+
+            if (!response.ok) {
+                return <h1>Product not found</h1>;
+            }
+
+            const product: Product = await response.json();
+
+            return (
+                <div>
+                    <h1>{product.title}</h1>
+                    <p>Price: {product.price}</p>
+                </div>
+            );
+        }
