@@ -42,7 +42,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Link href="/contact/form">Form</Link> |
         <Link href={"/dashboard"}>Dashboard</Link> |
         <Link href="/csr_ssr">CSR and SSR</Link> |
-        <Link href="/users">Users</Link>
+        <Link href="/users">Users</Link> 
       </nav>
        {/* <p>Current path/route: <GetCurrentRoute/></p> */}
         <div className="outline outline-red-700 p-5">
