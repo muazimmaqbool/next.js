@@ -136,3 +136,32 @@ Module 8 – Dynamic Routes and Async Params
                 /docs/react/hooks
 
         The slug can be undefined when no segment is provided.
+
+
+8.5 Search parameters:
+----------------------
+    -> Suppose we have:
+            /products?category=electronics&page=2
+
+        > We can access query parameters using searchParams.
+
+        interface PageProps {
+            searchParams: Promise<{
+                category?: string;
+                page?: string;
+            }>;
+        }
+
+        export default async function ProductsPage({searchParams}: PageProps) {
+
+            const { category, page } = await searchParams;
+
+            return (
+                <div>
+                    <h1>Products</h1>
+                    <p>Category: {category}</p>
+                    <p>Page: {page}</p>
+                </div>
+            );
+        }
+
