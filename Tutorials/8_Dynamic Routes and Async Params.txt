@@ -165,3 +165,15 @@ Module 8 – Dynamic Routes and Async Params
             );
         }
 
+    ->Difference between params and searchParams:
+        params	                             searchParams
+        ---------------------------------------------------------------
+        Dynamic URL segments	        |    URL query parameters
+        /products/10	                |    /products?page=2
+        Comes from dynamic folders	    |    Comes from the query string
+        Usually identifies a resource	|    Often controls filtering and pagination
+
+
+-> Interview question: Why do we use async params in Next.js?
+   Answer:
+        In the current App Router, route parameters are exposed as a Promise. We await params to access dynamic route values such as IDs and slugs.
