@@ -70,3 +70,28 @@ Examples:
         Here: action={createUser}
             > When the user submits the form, Next.js invokes the Server Action.
             > We don't need to write a separate client-side fetch() call for this form.
+
+
+9.4 Using TypeScript with Server Actions:
+-----------------------------------------
+    Consider a function:
+        "use server";
+
+        export async function createUser(formData: FormData) {
+            const name = formData.get("name");
+
+            if (typeof name !== "string" || !name.trim()) {
+                throw new Error("Invalid name");
+            }
+
+            // Database operation
+        }
+
+
+    Understanding:
+        FormData is a built-in Web API type used to represent submitted form data.
+        formData.get("name")
+
+        Returns a value of type: FormDataEntryValue | null
+
+        It can be a string, a File, or null. That's why we validate it before using it as a string.
