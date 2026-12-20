@@ -43,3 +43,30 @@ Examples:
         }
 
         The "use server" directive tells Next.js that this function must execute on the server.
+
+
+9.3 Using Server Actions in forms:
+----------------------------------
+        // app/page.tsx
+        import { createUser } from "./actions";
+
+        export default function Home() {
+            return (
+                <form action={createUser}>
+                    <input
+                        type="text"
+                        name="name"
+                        placeholder="Enter name"
+                        required
+                    />
+
+                    <button type="submit">
+                        Create User
+                    </button>
+                </form>
+            );
+        }
+
+        Here: action={createUser}
+            > When the user submits the form, Next.js invokes the Server Action.
+            > We don't need to write a separate client-side fetch() call for this form.
