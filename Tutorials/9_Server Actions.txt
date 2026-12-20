@@ -9,6 +9,14 @@ Examples:
     - Submitting a contact form.
     - Creating an AI interview report.
 
+->Extra from video:
+    The server actions are just functions but they are bit different means these functions gets execute on your server but you call them on the client side
+    i.e users on client side can trigger these function (server actions)
+
+    ->Create an /actions folder inside /app Folder (it can be named with anything not only with /actions)
+    ->Inside /actions folder create any file with any name, here we made : something.ts
+        For the server actions file always add : "use server" on the first line i.e on top of the file
+
 
 9.1 What are Server Actions?
 ----------------------------
