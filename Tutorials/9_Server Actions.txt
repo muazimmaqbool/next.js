@@ -16,6 +16,8 @@ Examples:
     ->Create an /actions folder inside /app Folder (it can be named with anything not only with /actions)
     ->Inside /actions folder create any file with any name, here we made : something.ts
         For the server actions file always add : "use server" on the first line i.e on top of the file
+    
+        Note: function name should contaion Action at last i.e like this -> export async function someAction(){...} etc
 
 
 9.1 What are Server Actions?
