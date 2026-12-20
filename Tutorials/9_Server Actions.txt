@@ -143,3 +143,45 @@ Examples:
         
         A Server Action can be invoked by a malicious client, so every action must be treated as an externally reachable entry point.
 
+
+9.7 What are Route Handlers?
+----------------------------
+    Next.js also lets us create API endpoints.
+
+    Folder structure: src/app/api/users/route.ts
+
+    Code:
+        import { NextResponse } from "next/server";
+
+        export async function GET() {
+            const users = [
+                { id: 1, name: "Muazim" },
+                { id: 2, name: "Ahmed" }
+            ];
+
+            return NextResponse.json(users);
+        }
+
+
+    Now visit: /api/users , You'll receive JSON data.
+
+    Example POST handler:
+        import { NextResponse } from "next/server";
+
+        export async function POST(request: Request) {
+            const body = await request.json();
+
+            // Validate and save data here
+
+            return NextResponse.json(
+                { message: "User created", data: body },
+                { status: 201 }
+            );
+        }
+
+
+    When should we use each?
+        - Use Server Actions for form submissions and application mutations.
+        - Use Route Handlers when you need a traditional HTTP API, webhooks, external integrations, or endpoints consumed by other applications.
+
+    Official learning resource : https://nextjs.org/learn/dashboard-app?utm_source=chatgpt.com
