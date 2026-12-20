@@ -16,3 +16,41 @@ export default function Home() {
     </div>
   );
 }
+/*
+->Why 'onClick' works here as page.tsx is a server component not a client component as we have not used "use client" on top:
+
+  1: we we have use : onClick={() => console.log("Clicked")} it will throw an error -> Event handlers cannot be passed to Client Component props.
+
+  2. Why does your code work? : onClick={someAction}
+      Here, someAction is a Server Action.
+          For example: app/actions/something.ts
+            "use server";
+
+            export async function someAction() {
+              console.log("Server Action executed!");
+            }
+
+    > Next.js treats Server Actions differently from normal functions.
+
+    > When you pass a Server Action to a form or an event handler in a Client Component, Next.js creates a reference to that server-side function.
+
+    > Important: A Server Action can be passed to a Client Component as a prop, where it can be invoked from an event handler.
+
+  > 4. Important distinction:
+        Feature	                            Server Component	              Client Component
+        onClick with normal function	        No	                              Yes
+        useState	                            No	                              Yes
+        useEffect	                            No	                              Yes
+        Fetch data	                          Yes	                              Yes
+        Call Server Actions	                Through supported mechanisms	      Yes
+        Access browser APIs	                  No	                              Yes
+
+        Remember this concept:
+          - Server Components handle rendering, data fetching and server-side logic.
+          - Client Components handle interactivity, browser APIs and client-side state.
+          - Server Actions allow Client Components to execute specific functions on the server.
+
+        One more important thing: You can also invoke Server Actions directly through a <form action={someAction}> in a Server Component
+        without adding "use client". That's another powerful feature of Next.js.
+
+*/
