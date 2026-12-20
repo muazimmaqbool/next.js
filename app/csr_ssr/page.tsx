@@ -31,7 +31,7 @@ export default function  TestPage(){
 
              {/* Now we can remove the 'use client' on top */}
 
-            <Button/> {/* in this component only this imported Button component is client component */}
+             <Button/> {/*in this component only this imported Button component is client component */}
         </div>
     )
 }

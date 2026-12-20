@@ -10,6 +10,8 @@ type DynamicCardProps = {
   title: string;
   description: string;
 };
+
+//can be called like this: <DynamicCard title="Dynamic Card Title" description="This is a dynamic card description." /> inside page.tsx file of /app folder
 const DynamicCard = ({ title, description }: DynamicCardProps) => {
   // or const DynamicCard = (props: DynamicCardProps) => {... then use like this  <h1>{props.title}</h1> <p>{props.description}</p>
   return (

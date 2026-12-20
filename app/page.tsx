@@ -1,17 +1,18 @@
 import Card from "@/components/Card";
 import DynamicCard from "@/components/DynamicCard";
-
+import { someAction } from "@/app/actions/something";
 export default function Home() {
   return (
     <div>
       <h1>Hello Next.js!</h1>
 
-          {/* static component */}
-      {/* <Card /> */}
-          {/* dynamic component */}
-      {/* <DynamicCard title="Dynamic Card Title" description="This is a dynamic card description." /> */}
-
-      
+      {/* calling server action/function */}
+      <button
+        className="bg-blue-500 text-white px-4 rounded hover:bg-blue-700 py-2 transition-colors cursor-pointer"
+        onClick={someAction}
+      >
+        Call SomeAction
+      </button>
     </div>
   );
 }

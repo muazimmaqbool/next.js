@@ -12,6 +12,8 @@ import React from 'react'
 3. What is a Static Component?
     A static component is a component that displays fixed content and does not depend on dynamic data, props, or state to change its UI.
 */
+
+//can be called like this: <Card />  inside page.tsx file of /app folder
 const Card = () => {
   return (
     <div className="card p-4 rounded shadow-md w-fit bg-gray-500">
