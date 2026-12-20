@@ -95,3 +95,28 @@ Examples:
         Returns a value of type: FormDataEntryValue | null
 
         It can be a string, a File, or null. That's why we validate it before using it as a string.
+
+
+9.5 Updating the UI after a Server Action:
+------------------------------------------
+    Next.js provides revalidatePath().
+
+    Example:
+        "use server";
+
+        import { revalidatePath } from "next/cache";
+
+        export async function createUser(formData: FormData) {
+            const name = formData.get("name");
+
+            if (typeof name !== "string" || !name.trim()) {
+                throw new Error("Invalid name");
+            }
+
+            // Save user in database
+
+            revalidatePath("/users");
+        }
+
+
+    Important: revalidatePath() invalidates cached data associated with the specified path so the next request can obtain fresh content as appropriate.
