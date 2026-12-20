@@ -120,3 +120,26 @@ Examples:
 
 
     Important: revalidatePath() invalidates cached data associated with the specified path so the next request can obtain fresh content as appropriate.
+
+
+9.6 Server Actions vs API Routes:
+---------------------------------
+    Server Actions	                                                              Route Handlers
+    ----------------------------------------------------------------------------------------------------------------------------
+    Designed for mutations and server operations	                      |      Designed for HTTP endpoints
+    Commonly used with forms	                                          |      Used for GET, POST, PUT, PATCH, DELETE, etc.
+    Can be called through React form actions	                          |      Can be called using fetch or external HTTP clients
+    No need to manually create a separate HTTP endpoint for each action	  |      Explicitly defines an HTTP route
+
+    Important security concept:
+        Server Actions are not automatically secure just because they run on the server.
+        Always:
+            - Validate input.
+            - Authenticate users.
+            - Authorize every operation.
+            - Avoid trusting client-provided IDs or roles.
+            - Protect sensitive data.
+            - Use secure database operations.
+        
+        A Server Action can be invoked by a malicious client, so every action must be treated as an externally reachable entry point.
+
