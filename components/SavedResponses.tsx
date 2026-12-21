@@ -28,18 +28,22 @@ const SavedResponses = ({ setoutput }: Props) => {
 
       {responses.map((response) => (
         <div key={response.id} className="border border-gray-600 p-4 mb-4 rounded-lg">
-          <p>{response.title}</p>
+          <div className="flex items-center justify-between">
+            <p>{response.title}</p>
 
-          <p className="text-sm text-gray-500 mt-2" onClick={()=>setoutput(response.content)}>
+          <div className="flex items-center gap-2">
+            <p className="text-sm text-gray-500" onClick={()=>setoutput(response.content)}>
             Open
           </p>
 
           <button
             onClick={() => handleDelete(response.id)}
-            className="text-red-500 mt-2"
+            className="text-red-500"
           >
             Delete
           </button>
+          </div>
+          </div>
         </div>
       ))}
     </main>
