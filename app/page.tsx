@@ -7,6 +7,7 @@ import { someAction } from "@/app/actions/something";
 
 import { generateTextAction } from "@/app/actions/aiAction";
 import { useState } from "react";
+import ReactMarkDown from "react-markdown"
 export default function Home() {
   //Note: use this return to understand/study next.js
 
@@ -31,14 +32,14 @@ export default function Home() {
     const response = await generateTextAction(inputText);
     console.log("response:", response);
     setoutput(response);
-     setinputText("")
+    setinputText("")
   };
   return (
     <main className="flex w-screen h-screen flex-col items-center justify-between px-24 py-6">
       {output && (
         <div>
           <h1 className="text-2xk font-bold mb-4">Ai Response:</h1>
-          {output}
+          <ReactMarkDown>{output}</ReactMarkDown>
         </div>
       )}
       <div className="input-area fixed bottom-6 px-24 py-2 flex items-center justify-between w-full">
