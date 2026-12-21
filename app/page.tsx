@@ -35,16 +35,16 @@ export default function Home() {
     setinputText("")
   };
   return (
-    <main className="flex w-screen h-screen flex-col items-center justify-between px-24 py-6">
+    <main className="flex w-screen h-screen flex-col items-center overflow-auto justify-between px-24 py-6 pb-16 ">
       {output && (
-        <div>
+        <div className="pb-16">
           <h1 className="text-2xk font-bold mb-4">Ai Response:</h1>
           <ReactMarkDown>{output}</ReactMarkDown>
         </div>
       )}
-      <div className="input-area fixed bottom-6 px-24 py-2 flex items-center justify-between w-full">
+      <div className="input-area fixed bottom-6 px-24 py-2 flex items-center justify-between w-full z-10">
         <input
-          className=" border p-2 rounded-md w-[80%] outline-none"
+          className=" border p-2 rounded-md w-[80%] outline-none bg-black"
           placeholder="Type your message here..."
           value={inputText}
           onChange={(e) => setinputText(e.target.value)}
