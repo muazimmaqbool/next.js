@@ -8,6 +8,7 @@ import { someAction } from "@/app/actions/something";
 import { generateTextAction } from "@/app/actions/aiAction";
 import { useState } from "react";
 import ReactMarkDown from "react-markdown";
+import { saveResponse } from "@/utils/localStorage";
 export default function Home() {
   //Note: use this return to understand/study next.js
 
@@ -33,21 +34,28 @@ export default function Home() {
   const handleSendPrompt = async () => {
     if (!inputText.trim()) return;
     try {
-    setLoading(true);
+      setLoading(true);
 
-    const response = await generateTextAction(inputText);
+      const response = await generateTextAction(inputText);
 
-    // console.log("response:", response);
-    setoutput(response);
-    setinputText("");
-  } catch (error) {
-    console.error("AI Error:", error);
-    setoutput("Something went wrong. Please try again.");
-  } finally {
-    setLoading(false);
-  }
-
+      // console.log("response:", response);
+      setoutput(response);
+      setinputText("");
+    } catch (error) {
+      console.error("AI Error:", error);
+      setoutput("Something went wrong. Please try again.");
+    } finally {
+      setLoading(false);
+    }
   };
+
+  const handleSaveResponse = () => {
+  if (!output.trim()) return;
+
+  saveResponse(inputText,output);
+  alert("Response saved successfully!");
+};
+
   return (
     <main className="flex w-screen h-screen flex-col items-center   px-24 py-6 pb-16 ">
       {output && <h1 className="text-2xk font-bold mb-4">Ai Response:</h1>}
@@ -58,17 +66,19 @@ export default function Home() {
       )}
 
       {loading && (
-      <div className="flex h-[85%] items-center gap-2 mt-4">
-        <div className="w-5 h-5 border-2 border-gray-400 border-t-transparent rounded-full animate-spin"></div>
-        <p>AI is thinking...</p>
-      </div>
-    )}
+        <div className="flex h-[85%] items-center gap-2 mt-4">
+          <div className="w-5 h-5 border-2 border-gray-400 border-t-transparent rounded-full animate-spin"></div>
+          <p>AI is thinking...</p>
+        </div>
+      )}
 
-    {!loading && !output && <div className="flex flex-1 items-center justify-center">
-    <p className="text-gray-500 text-lg">
-      Ask me anything! Type your question below to get started.
-    </p>
-  </div>}
+      {!loading && !output && (
+        <div className="flex flex-1 items-center justify-center">
+          <p className="text-gray-500 text-lg">
+            Ask me anything! Type your question below to get started.
+          </p>
+        </div>
+      )}
       <div className="input-area fixed bottom-6 px-24 py-2 flex items-center justify-between w-full">
         <input
           className=" border p-2 rounded-md w-[80%] outline-none "
