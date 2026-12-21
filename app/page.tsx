@@ -2,7 +2,7 @@ import Card from "@/components/Card";
 import DynamicCard from "@/components/DynamicCard";
 import { someAction } from "@/app/actions/something";
 export default function Home() {
-  //Note: use this return to understand/study next.js 
+  //Note: use this return to understand/study next.js
 
   // return (
   //   <div>
@@ -20,9 +20,14 @@ export default function Home() {
 
   //Note: use this return for running project
 
-  return(
-    <main><h1>AI project</h1></main>
-  )
+  return (
+    <main className="flex w-screen h-screen flex-col items-center justify-between px-24 py-6">
+      <div className="input-area fixed bottom-6 px-24 py-2 flex items-center justify-between w-full">
+        <input className=" border p-2 rounded-md w-[80%] outline-none" placeholder="Type your message here..."></input>
+        <button className="bg-neutral-700 text-white p-2 rounded-md w-[18%] cursor-pointer">Send</button>
+      </div>
+    </main>
+  );
 }
 /*
 ->Why 'onClick' works here as page.tsx is a server component not a client component as we have not used "use client" on top:
