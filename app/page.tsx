@@ -29,6 +29,7 @@ export default function Home() {
 
   //Note: use this and return for running project
   const [inputText, setinputText] = useState<string>("");
+  const [title, settitle] = useState<string>("");
   const [output, setoutput] = useState<string>("");
   const [loading, setLoading] = useState<boolean>(false);
 
@@ -38,10 +39,10 @@ export default function Home() {
       setLoading(true);
 
       const response = await generateTextAction(inputText);
-
       // console.log("response:", response);
       setoutput(response);
-      // setinputText("");
+      settitle(inputText);
+      setinputText("");
     } catch (error) {
       console.error("AI Error:", error);
       setoutput("Something went wrong. Please try again.");
@@ -59,22 +60,30 @@ export default function Home() {
 
   return (
     <main className="flex w-screen h-screen flex-col items-center px-20 py-6 pb-16 ">
-      <div className="flex w-full h-full justify-start gap-5">
-        <SavedResponses setoutput={setoutput} />
-        <div>
-          {output && <h1 className="text-md font-bold ">Ai Response:</h1>}
+      <div className="flex w-full h-full justify-start gap-3 box-border">
+        <SavedResponses setoutput={setoutput} settitle={settitle} />
+        <div className="w-[75%] flex flex-col gap-2">
           {output && (
-            <>
-              <div className="border border-gray-600 h-[85%] overflow-auto rounded-lg p-5 [&::-webkit-scrollbar]:w-2 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:bg-gray-400 [&::-webkit-scrollbar-thumb]:rounded-full">
-                <ReactMarkDown>{output}</ReactMarkDown>
-              </div>
+            <div className="flex items-center justify-between">
+              <h1 className="text-md font-semibold text-gray-600">
+                Ai Response:{" "}
+                <span className="text-sm font-thin text-white">
+                  {title}
+                </span>
+              </h1>
+
               <button
                 onClick={handleSaveResponse}
-                className="mt-4 bg-blue-600 text-white px-4 py-2 rounded-md"
+                className="bg-gray-600 cursor-pointer hover:bg-gray-500 text-white rounded-md text-sm font-bold px-5"
               >
                 Save Response
               </button>
-            </>
+            </div>
+          )}
+          {output && (
+            <div className="border border-gray-600 h-[85%] overflow-auto rounded-lg p-5 [&::-webkit-scrollbar]:w-2 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:bg-gray-400 [&::-webkit-scrollbar-thumb]:rounded-full">
+              <ReactMarkDown>{output}</ReactMarkDown>
+            </div>
           )}
 
           {loading && (
@@ -102,7 +111,7 @@ export default function Home() {
           onChange={(e) => setinputText(e.target.value)}
         ></input>
         <button
-          className="bg-neutral-700 text-white p-2 rounded-md w-[18%] cursor-pointer"
+          className="bg-blue-600 hover:bg-blue-800 text-white p-2 rounded-md w-[18%] cursor-pointer"
           onClick={handleSendPrompt}
           disabled={loading || !inputText.trim()}
         >

@@ -9,8 +9,9 @@ import { MdDelete } from "react-icons/md";
 import { FaLocationArrow } from "react-icons/fa";
 interface Props {
   setoutput: (value: string) => void;
+  settitle:(value:string)=>void;
 }
-const SavedResponses = ({ setoutput }: Props) => {
+const SavedResponses = ({ setoutput,settitle }: Props) => {
   const [responses, setresponses] = useState<SavedResponse[]>([]);
 
   useEffect(() => {
@@ -23,22 +24,21 @@ const SavedResponses = ({ setoutput }: Props) => {
   };
 
   return (
-    <main className="w-[30%]">
-      <h1 className="text-md font-bold">Saved AI Responses:</h1>
+    <main className="w-[25%] flex flex-col gap-2">
+      <h1 className="text-md font-semibold text-gray-600">Saved AI Responses:</h1>
 
       {responses.length === 0 && <p>No saved responses yet.</p>}
-
-      {responses.map((response) => (
-        <div
-          key={response.id}
-          className="border border-gray-600 p-4 rounded-lg"
-        >
-          <div className="flex items-center justify-between">
+      <div className="border border-gray-600 py-4 px-2 rounded-lg flex flex-col gap-2">
+        {responses.map((response) => (
+          <div
+            key={response.id}
+            className="flex items-center justify-between bg-gray-800 rounded-2xl p-2 hover:bg-gray-900"
+          >
             <p>{response.title}</p>
 
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2 ">
               <FaLocationArrow
-                onClick={() => setoutput(response.content)}
+                onClick={() => {setoutput(response.content);settitle(response.title)}}
                 className=" text-lg text-sky-700 cursor-pointer"
               />
 
@@ -48,8 +48,8 @@ const SavedResponses = ({ setoutput }: Props) => {
               />
             </div>
           </div>
-        </div>
-      ))}
+        ))}
+      </div>
     </main>
   );
 };
