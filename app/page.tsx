@@ -62,43 +62,40 @@ export default function Home() {
       <div className="flex w-full h-full justify-start gap-3 box-border">
         <SavedResponses setoutput={setoutput} settitle={settitle} />
         <div className="w-[75%] flex flex-col gap-2">
-          {output && (
+          {/* header */}
             <div className="flex items-center justify-between">
               <h1 className="text-md font-semibold text-gray-600">
                 Ai Response:{" "}
-                <span className="text-sm font-thin text-white">
-                  {title}
-                </span>
+                <span className="text-sm font-thin text-white">{title}</span>
               </h1>
 
-              <button
+             {output &&  <button
                 onClick={handleSaveResponse}
                 className="bg-gray-800 cursor-pointer hover:bg-gray-900 text-white rounded-md text-sm font-semibold px-5"
               >
                 Save Response
-              </button>
+              </button>}
             </div>
-          )}
-          {output && (
-            <div className="border border-gray-600 h-[85%] overflow-auto rounded-lg p-5 [&::-webkit-scrollbar]:w-2 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:bg-gray-400 [&::-webkit-scrollbar-thumb]:rounded-full">
-              <ReactMarkDown>{output}</ReactMarkDown>
-            </div>
-          )}
 
-          {loading && (
-            <div className="flex h-[85%] items-center gap-2 mt-4">
-              <div className="w-5 h-5 border-2 border-gray-400 border-t-transparent rounded-full animate-spin"></div>
-              <p>AI is thinking...</p>
-            </div>
-          )}
+        {/* main content body */}
+          <div className="border border-gray-600 h-[85%] overflow-auto rounded-lg p-5 [&::-webkit-scrollbar]:w-2 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:bg-gray-400 [&::-webkit-scrollbar-thumb]:rounded-full">
+            {output && <ReactMarkDown>{output}</ReactMarkDown>}
 
-          {!loading && !output && (
-            <div className="flex flex-1 items-center justify-center">
-              <p className="text-gray-500 text-lg">
-                Ask me anything! Type your question below to get started.
-              </p>
-            </div>
-          )}
+            {loading && (
+              <div className="flex h-full items-center justify-center gap-2">
+                <div className="w-7 h-7 border-2 border-gray-400 border-t-transparent rounded-full animate-spin"></div>
+                <p className="text-xl">AI is thinking...</p>
+              </div>
+            )}
+
+            {!loading && !output && (
+              <div className="flex h-full items-center justify-center">
+                <p className="text-gray-500 text-lg">
+                  Ask me anything! Type your question below to get started.
+                </p>
+              </div>
+            )}
+          </div>
         </div>
       </div>
 
