@@ -79,7 +79,7 @@ export default function Home() {
 
         {/* main content body */}
           <div className="border border-gray-600 h-[85%] overflow-auto rounded-lg p-5 [&::-webkit-scrollbar]:w-2 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:bg-gray-400 [&::-webkit-scrollbar-thumb]:rounded-full">
-            {output && <ReactMarkDown>{output}</ReactMarkDown>}
+            {!loading && output && <ReactMarkDown>{output}</ReactMarkDown>}
 
             {loading && (
               <div className="flex h-full items-center justify-center gap-2">
