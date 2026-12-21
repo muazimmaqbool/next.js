@@ -73,7 +73,7 @@ export default function Home() {
 
               <button
                 onClick={handleSaveResponse}
-                className="bg-gray-600 cursor-pointer hover:bg-gray-500 text-white rounded-md text-sm font-bold px-5"
+                className="bg-gray-800 cursor-pointer hover:bg-gray-900 text-white rounded-md text-sm font-semibold px-5"
               >
                 Save Response
               </button>

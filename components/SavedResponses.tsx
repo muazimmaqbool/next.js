@@ -36,11 +36,11 @@ const SavedResponses = ({ setoutput,settitle }: Props) => {
       <h1 className="text-md font-semibold text-gray-600">Saved AI Responses:</h1>
 
       {responses.length === 0 && <p>No saved responses yet.</p>}
-      <div className="border border-gray-600 py-4 px-2 rounded-lg flex flex-col gap-2">
+      <div className="border border-gray-600 py-4 px-2 rounded-lg flex flex-col gap-3 overflow-auto h-[85%] [&::-webkit-scrollbar]:w-2 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:bg-gray-400 [&::-webkit-scrollbar-thumb]:rounded-full">
         {responses.map((response) => (
           <div
             key={response.id}
-            className="flex items-center justify-between bg-gray-800 rounded-2xl p-2 hover:bg-gray-900"
+            className="flex items-center justify-between bg-gray-800 rounded-lg p-2 hover:bg-gray-900"
           >
             <p>{displayTitle(response.title)}</p>
 
