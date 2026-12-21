@@ -5,6 +5,8 @@ import {
   deleteResponse,
   SavedResponse,
 } from "@/utils/localStorage";
+import { MdDelete } from "react-icons/md";
+import { FaLocationArrow } from "react-icons/fa";
 interface Props {
   setoutput: (value: string) => void;
 }
@@ -27,22 +29,24 @@ const SavedResponses = ({ setoutput }: Props) => {
       {responses.length === 0 && <p>No saved responses yet.</p>}
 
       {responses.map((response) => (
-        <div key={response.id} className="border border-gray-600 p-4 mb-4 rounded-lg">
+        <div
+          key={response.id}
+          className="border border-gray-600 p-4 rounded-lg"
+        >
           <div className="flex items-center justify-between">
             <p>{response.title}</p>
 
-          <div className="flex items-center gap-2">
-            <p className="text-sm text-gray-500" onClick={()=>setoutput(response.content)}>
-            Open
-          </p>
+            <div className="flex items-center gap-2">
+              <FaLocationArrow
+                onClick={() => setoutput(response.content)}
+                className=" text-lg text-sky-700 cursor-pointer"
+              />
 
-          <button
-            onClick={() => handleDelete(response.id)}
-            className="text-red-500"
-          >
-            Delete
-          </button>
-          </div>
+              <MdDelete
+                onClick={() => handleDelete(response.id)}
+                className="text-2xl text-red-500 cursor-pointer"
+              />
+            </div>
           </div>
         </div>
       ))}
