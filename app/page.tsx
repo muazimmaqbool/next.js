@@ -1,6 +1,12 @@
+"use client";
+//this component is made "client component" only to get input values
+
 import Card from "@/components/Card";
 import DynamicCard from "@/components/DynamicCard";
 import { someAction } from "@/app/actions/something";
+
+import { generateTextAction } from "@/app/actions/aiAction";
+import { useState } from "react";
 export default function Home() {
   //Note: use this return to understand/study next.js
 
@@ -18,13 +24,36 @@ export default function Home() {
   //   </div>
   // );
 
-  //Note: use this return for running project
-
+  //Note: use this and return for running project
+  const [inputText, setinputText] = useState<string>("");
+  const [output, setoutput] = useState<string>("");
+  const handleSendPrompt = async () => {
+    const response = await generateTextAction(inputText);
+    console.log("response:", response);
+    setoutput(response);
+     setinputText("")
+  };
   return (
     <main className="flex w-screen h-screen flex-col items-center justify-between px-24 py-6">
+      {output && (
+        <div>
+          <h1 className="text-2xk font-bold mb-4">Ai Response:</h1>
+          {output}
+        </div>
+      )}
       <div className="input-area fixed bottom-6 px-24 py-2 flex items-center justify-between w-full">
-        <input className=" border p-2 rounded-md w-[80%] outline-none" placeholder="Type your message here..."></input>
-        <button className="bg-neutral-700 text-white p-2 rounded-md w-[18%] cursor-pointer">Send</button>
+        <input
+          className=" border p-2 rounded-md w-[80%] outline-none"
+          placeholder="Type your message here..."
+          value={inputText}
+          onChange={(e) => setinputText(e.target.value)}
+        ></input>
+        <button
+          className="bg-neutral-700 text-white p-2 rounded-md w-[18%] cursor-pointer"
+          onClick={handleSendPrompt}
+        >
+          Send
+        </button>
       </div>
     </main>
   );
