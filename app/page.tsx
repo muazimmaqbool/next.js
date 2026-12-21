@@ -37,11 +37,10 @@ export default function Home() {
     if (!inputText.trim()) return;
     try {
       setLoading(true);
-
+      settitle(inputText);
       const response = await generateTextAction(inputText);
       // console.log("response:", response);
       setoutput(response);
-      settitle(inputText);
       setinputText("");
     } catch (error) {
       console.error("AI Error:", error);
@@ -54,7 +53,7 @@ export default function Home() {
   const handleSaveResponse = () => {
     if (!output.trim()) return;
 
-    saveResponse(inputText, output);
+    saveResponse(title, output);
     alert("Response saved successfully!");
   };
 
