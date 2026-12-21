@@ -28,20 +28,47 @@ export default function Home() {
   //Note: use this and return for running project
   const [inputText, setinputText] = useState<string>("");
   const [output, setoutput] = useState<string>("");
+  const [loading, setLoading] = useState<boolean>(false);
+
   const handleSendPrompt = async () => {
+    if (!inputText.trim()) return;
+    try {
+    setLoading(true);
+
     const response = await generateTextAction(inputText);
-    console.log("response:", response);
+
+    // console.log("response:", response);
     setoutput(response);
     setinputText("");
+  } catch (error) {
+    console.error("AI Error:", error);
+    setoutput("Something went wrong. Please try again.");
+  } finally {
+    setLoading(false);
+  }
+
   };
   return (
     <main className="flex w-screen h-screen flex-col items-center   px-24 py-6 pb-16 ">
-      <h1 className="text-2xk font-bold mb-4">Ai Response:</h1>
+      {output && <h1 className="text-2xk font-bold mb-4">Ai Response:</h1>}
       {output && (
         <div className="border border-gray-600 h-[85%] overflow-auto rounded-lg p-5 [&::-webkit-scrollbar]:w-2 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:bg-gray-400 [&::-webkit-scrollbar-thumb]:rounded-full">
           <ReactMarkDown>{output}</ReactMarkDown>
         </div>
       )}
+
+      {loading && (
+      <div className="flex h-[85%] items-center gap-2 mt-4">
+        <div className="w-5 h-5 border-2 border-gray-400 border-t-transparent rounded-full animate-spin"></div>
+        <p>AI is thinking...</p>
+      </div>
+    )}
+
+    {!loading && !output && <div className="flex flex-1 items-center justify-center">
+    <p className="text-gray-500 text-lg">
+      Ask me anything! Type your question below to get started.
+    </p>
+  </div>}
       <div className="input-area fixed bottom-6 px-24 py-2 flex items-center justify-between w-full">
         <input
           className=" border p-2 rounded-md w-[80%] outline-none "
@@ -52,8 +79,9 @@ export default function Home() {
         <button
           className="bg-neutral-700 text-white p-2 rounded-md w-[18%] cursor-pointer"
           onClick={handleSendPrompt}
+          disabled={loading || !inputText.trim()}
         >
-          Send
+          {loading ? "Generating..." : "Send"}
         </button>
       </div>
     </main>
