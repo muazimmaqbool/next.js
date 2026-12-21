@@ -31,25 +31,31 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
-    >
-     
-      <body className="min-h-full flex flex-col">
-         <nav className="bg-gray-800 text-white p-4 flex gap-4">
-          {/** using anchor tage here like this <a href="/">Home</a> : the pages will reload*/}
-        <Link href="/">Home</Link>|
-        <Link href="/about">About</Link>|
-        <Link href="/contact">Contact</Link>|
-        <Link href="/contact/form">Form</Link> |
-        <Link href={"/dashboard"}>Dashboard</Link> |
-        <Link href="/csr_ssr">CSR and SSR</Link> |
-        <Link href="/users">Users</Link> 
-      </nav>
-       {/* <p>Current path/route: <GetCurrentRoute/></p> */}
-        <div className="outline outline-red-700 p-5">
-          {/* the children represents all the other pages in the app */}
-          {children}
-        </div>
-        </body>
+    > 
+      {/* Note: use this body to understand/study Next.js */}
+  
+      {/* <body className="min-h-full flex flex-col"> */}
+          {/* <nav className="bg-gray-800 text-white p-4 flex gap-4"> 
+            <Link href="/">Home</Link>|
+            <Link href="/about">About</Link>|
+            <Link href="/contact">Contact</Link>|
+            <Link href="/contact/form">Form</Link> |
+            <Link href={"/dashboard"}>Dashboard</Link> |
+            <Link href="/csr_ssr">CSR and SSR</Link> |
+            <Link href="/users">Users</Link> 
+          </nav> */}
+          {/* <p>Current path/route: <GetCurrentRoute/></p> */}
+
+          {/* <div className="outline outline-red-700 p-5"> */}
+            {/* the children represents all the other pages in the app */}
+            {/* {children} */}
+          {/* </div> */}
+        {/* </body> */}
+
+      {/* Note: use this body to run project */}
+      <body>
+        {children}
+      </body>
     </html>
   );
 }

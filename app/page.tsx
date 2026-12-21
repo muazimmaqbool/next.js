@@ -2,19 +2,27 @@ import Card from "@/components/Card";
 import DynamicCard from "@/components/DynamicCard";
 import { someAction } from "@/app/actions/something";
 export default function Home() {
-  return (
-    <div>
-      <h1>Hello Next.js!</h1>
+  //Note: use this return to understand/study next.js 
 
-      {/* calling server action/function */}
-      <button
-        className="bg-blue-500 text-white px-4 rounded hover:bg-blue-700 py-2 transition-colors cursor-pointer"
-        onClick={someAction}
-      >
-        Call SomeAction
-      </button>
-    </div>
-  );
+  // return (
+  //   <div>
+  //     <h1>Hello Next.js!</h1>
+
+  //     {/* calling server action/function */}
+  //     <button
+  //       className="bg-blue-500 text-white px-4 rounded hover:bg-blue-700 py-2 transition-colors cursor-pointer"
+  //       onClick={someAction}
+  //     >
+  //       Call SomeAction
+  //     </button>
+  //   </div>
+  // );
+
+  //Note: use this return for running project
+
+  return(
+    <main><h1>AI project</h1></main>
+  )
 }
 /*
 ->Why 'onClick' works here as page.tsx is a server component not a client component as we have not used "use client" on top:
