@@ -23,6 +23,14 @@ const SavedResponses = ({ setoutput,settitle }: Props) => {
     setresponses(getAllResponses());
   };
 
+  const displayTitle=(title:string)=>{
+    if(!title) return
+    if(title.trim().length>35){
+        return title.slice(0,35)+"..."
+    }else{
+        return title
+    }
+  }
   return (
     <main className="w-[25%] flex flex-col gap-2">
       <h1 className="text-md font-semibold text-gray-600">Saved AI Responses:</h1>
@@ -34,7 +42,7 @@ const SavedResponses = ({ setoutput,settitle }: Props) => {
             key={response.id}
             className="flex items-center justify-between bg-gray-800 rounded-2xl p-2 hover:bg-gray-900"
           >
-            <p>{response.title}</p>
+            <p>{displayTitle(response.title)}</p>
 
             <div className="flex items-center gap-2 ">
               <FaLocationArrow

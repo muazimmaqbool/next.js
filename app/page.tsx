@@ -59,7 +59,7 @@ export default function Home() {
   };
 
   return (
-    <main className="flex w-screen h-screen flex-col items-center px-20 py-6 pb-16 ">
+    <main className="flex w-screen h-screen flex-col items-center px-20 py-6 pb-15 ">
       <div className="flex w-full h-full justify-start gap-3 box-border">
         <SavedResponses setoutput={setoutput} settitle={settitle} />
         <div className="w-[75%] flex flex-col gap-2">
@@ -103,7 +103,7 @@ export default function Home() {
         </div>
       </div>
 
-      <div className="input-area fixed bottom-6 px-24 py-2 flex items-center justify-between w-full">
+      <div className="input-area fixed bottom-6 px-24 py-6 flex items-center justify-between w-full">
         <input
           className=" border p-2 rounded-md w-[80%] outline-none "
           placeholder="Type your message here..."
