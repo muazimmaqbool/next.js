@@ -32,11 +32,13 @@ export default function Home() {
   const [title, settitle] = useState<string>("");
   const [output, setoutput] = useState<string>("");
   const [loading, setLoading] = useState<boolean>(false);
+  const [alreadySaved, setalreadySaved] = useState<boolean>(false);
 
   const handleSendPrompt = async () => {
     if (!inputText.trim()) return;
     try {
       setLoading(true);
+      setalreadySaved(false)
       settitle(inputText);
       const response = await generateTextAction(inputText);
       // console.log("response:", response);
@@ -60,7 +62,7 @@ export default function Home() {
   return (
     <main className="flex w-screen h-screen flex-col items-center px-20 py-6 pb-15 ">
       <div className="flex w-full h-full justify-start gap-3 box-border">
-        <SavedResponses setoutput={setoutput} settitle={settitle} />
+        <SavedResponses setoutput={setoutput} settitle={settitle} setalreadySaved={setalreadySaved}/>
         <div className="w-[75%] flex flex-col gap-2">
           {/* header */}
             <div className="flex items-center justify-between">
@@ -69,7 +71,7 @@ export default function Home() {
                 <span className="text-sm font-thin text-white">{title}</span>
               </h1>
 
-             {output &&  <button
+             {output && !alreadySaved && !loading && <button
                 onClick={handleSaveResponse}
                 className="bg-gray-800 cursor-pointer hover:bg-gray-900 text-white rounded-md text-sm font-semibold px-5"
               >

@@ -10,8 +10,9 @@ import { FaLocationArrow } from "react-icons/fa";
 interface Props {
   setoutput: (value: string) => void;
   settitle:(value:string)=>void;
+  setalreadySaved:(value:boolean)=>void;
 }
-const SavedResponses = ({ setoutput,settitle }: Props) => {
+const SavedResponses = ({ setoutput,settitle,setalreadySaved }: Props) => {
   const [responses, setresponses] = useState<SavedResponse[]>([]);
 
   useEffect(() => {
@@ -46,7 +47,7 @@ const SavedResponses = ({ setoutput,settitle }: Props) => {
 
             <div className="flex items-center gap-2 ">
               <FaLocationArrow
-                onClick={() => {setoutput(response.content);settitle(response.title)}}
+                onClick={() => {setoutput(response.content);settitle(response.title);setalreadySaved(true)}}
                 className=" text-lg text-sky-700 cursor-pointer"
               />
 
