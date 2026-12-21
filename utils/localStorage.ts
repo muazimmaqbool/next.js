@@ -2,7 +2,7 @@ export type SavedResponse={
     id:string,
     title:string,
     content:string,
-    createdAt:string
+    // createdAt:string
 }
 
 const STORAGE_KEY="saved-ai-responses";
@@ -22,7 +22,7 @@ export const saveResponse=( title:string,content:string)=>{
         id:crypto.randomUUID(),
         title,
         content,
-        createdAt:new Date().toISOString,
+        // createdAt:new Date().toISOString,
     }
      localStorage.setItem(
     STORAGE_KEY,
