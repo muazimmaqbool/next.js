@@ -33,12 +33,13 @@ export default function Home() {
   const [output, setoutput] = useState<string>("");
   const [loading, setLoading] = useState<boolean>(false);
   const [alreadySaved, setalreadySaved] = useState<boolean>(false);
+  const [reloadSavedData, setreloadSavedData] = useState<boolean>(false);
 
   const handleSendPrompt = async () => {
     if (!inputText.trim()) return;
     try {
       setLoading(true);
-      setalreadySaved(false)
+      setalreadySaved(false);
       settitle(inputText);
       const response = await generateTextAction(inputText);
       // console.log("response:", response);
@@ -54,32 +55,39 @@ export default function Home() {
 
   const handleSaveResponse = () => {
     if (!output.trim()) return;
-
     saveResponse(title, output);
     alert("Response saved successfully!");
+    setreloadSavedData((prev)=>!prev)
   };
 
   return (
     <main className="flex w-screen h-screen flex-col items-center px-20 py-6 pb-15 ">
       <div className="flex w-full h-full justify-start gap-3 box-border">
-        <SavedResponses setoutput={setoutput} settitle={settitle} setalreadySaved={setalreadySaved}/>
+        <SavedResponses
+          setoutput={setoutput}
+          settitle={settitle}
+          setalreadySaved={setalreadySaved}
+          reloadSavedData={reloadSavedData}
+        />
         <div className="w-[75%] flex flex-col gap-2">
           {/* header */}
-            <div className="flex items-center justify-between">
-              <h1 className="text-md font-semibold text-gray-600">
-                Ai Response:{" "}
-                <span className="text-sm font-thin text-white">{title}</span>
-              </h1>
+          <div className="flex items-center justify-between">
+            <h1 className="text-md font-semibold text-gray-600">
+              Ai Response:{" "}
+              <span className="text-sm font-thin text-white">{title}</span>
+            </h1>
 
-             {output && !alreadySaved && !loading && <button
+            {output && !alreadySaved && !loading && (
+              <button
                 onClick={handleSaveResponse}
                 className="bg-gray-800 cursor-pointer hover:bg-gray-900 text-white rounded-md text-sm font-semibold px-5"
               >
                 Save Response
-              </button>}
-            </div>
+              </button>
+            )}
+          </div>
 
-        {/* main content body */}
+          {/* main content body */}
           <div className="border border-gray-600 h-[85%] overflow-auto rounded-lg p-5 [&::-webkit-scrollbar]:w-2 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:bg-gray-400 [&::-webkit-scrollbar-thumb]:rounded-full">
             {!loading && output && <ReactMarkDown>{output}</ReactMarkDown>}
 

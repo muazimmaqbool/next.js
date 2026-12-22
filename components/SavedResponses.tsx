@@ -11,17 +11,19 @@ interface Props {
   setoutput: (value: string) => void;
   settitle:(value:string)=>void;
   setalreadySaved:(value:boolean)=>void;
+  reloadSavedData:boolean
 }
-const SavedResponses = ({ setoutput,settitle,setalreadySaved }: Props) => {
+const SavedResponses = ({ setoutput,settitle,setalreadySaved,reloadSavedData}: Props) => {
   const [responses, setresponses] = useState<SavedResponse[]>([]);
 
   useEffect(() => {
     setresponses(getAllResponses());
-  }, []);
+  }, [reloadSavedData]);
 
   const handleDelete = (id: string) => {
     deleteResponse(id);
     setresponses(getAllResponses());
+    setoutput("")
   };
 
   const displayTitle=(title:string)=>{

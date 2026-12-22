@@ -28,7 +28,6 @@ export const saveResponse=( title:string,content:string)=>{
     STORAGE_KEY,
     JSON.stringify([...existingResponses, newResponse])
   );
-
   return newResponse;
 }
 
