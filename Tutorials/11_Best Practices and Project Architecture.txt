@@ -153,3 +153,32 @@ Now let's understand how to organize a real-world Next.js application.
 
 
         This is useful when each product or blog article needs its own SEO information.
+
+
+12.4 Performance best practices:
+--------------------------------
+    Here are some important practices:
+        Practice	                                    Why?
+        Use Server Components by default	        Reduce unnecessary client-side JavaScript
+        Use Client Components selectively	        Keep client bundle smaller
+        Use next/image	                            Image optimization
+        Use next/font	                            Font optimization
+        Use Link	                                Optimized client-side navigation
+        Fetch independent data in parallel	        Reduce waiting time
+        Use caching appropriately	                Avoid unnecessary requests
+        Use dynamic imports when useful	            Load heavy components when needed
+        Use loading UI	                            Improve perceived loading experience
+
+
+12.5 Important security practices:
+----------------------------------
+    1. Never expose private API keys.
+    2. Validate all incoming requests.
+    3. Authenticate users on protected operations.
+    4. Check authorization on the server.
+    5. Never trust client-provided user roles.
+    6. Protect database operations.
+    7. Implement rate limiting for expensive APIs.
+    8. Avoid returning sensitive information to Client Components.
+    9. Treat Server Actions as public-facing entry points.
+    10. Use secure authentication and session management.
