@@ -6,22 +6,22 @@ import AiProject from "@/components/AiProject";
 export default function Home() {
   //Note: use this return to understand/study next.js
 
-  // return (
-  //   <div>
-  //     <h1>Hello Next.js!</h1>
+  return (
+    <div>
+      <h1>Hello Next.js!</h1>
 
-  //     {/* calling server action/function */}
-  //     <button
-  //       className="bg-blue-500 text-white px-4 rounded hover:bg-blue-700 py-2 transition-colors cursor-pointer"
-  //       onClick={someAction}
-  //     >
-  //       Call SomeAction
-  //     </button>
-  //   </div>
-  // );
+      {/* calling server action/function */}
+      <button
+        className="bg-blue-500 text-white px-4 rounded hover:bg-blue-700 py-2 transition-colors cursor-pointer"
+        onClick={someAction}
+      >
+        Call SomeAction
+      </button>
+    </div>
+  );
 
   //Note: use this and return for running project
-  return <AiProject />;
+  // return <AiProject />;
 }
 
 /*

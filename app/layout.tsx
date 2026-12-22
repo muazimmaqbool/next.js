@@ -34,8 +34,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     > 
       {/* Note: use this body to understand/study Next.js */}
   
-      {/* <body className="min-h-full flex flex-col"> */}
-          {/* <nav className="bg-gray-800 text-white p-4 flex gap-4"> 
+      <body className="min-h-full flex flex-col">
+          <nav className="bg-gray-800 text-white p-4 flex gap-4"> 
             <Link href="/">Home</Link>|
             <Link href="/about">About</Link>|
             <Link href="/contact">Contact</Link>|
@@ -43,19 +43,19 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <Link href={"/dashboard"}>Dashboard</Link> |
             <Link href="/csr_ssr">CSR and SSR</Link> |
             <Link href="/users">Users</Link> 
-          </nav> */}
+          </nav>
           {/* <p>Current path/route: <GetCurrentRoute/></p> */}
 
-          {/* <div className="outline outline-red-700 p-5"> */}
+          <div className="outline outline-red-700 p-5">
             {/* the children represents all the other pages in the app */}
-            {/* {children} */}
-          {/* </div> */}
-        {/* </body> */}
+            {children}
+          </div>
+        </body>
 
       {/* Note: use this body to run project */}
-      <body>
+      {/* <body>
         {children}
-      </body>
+      </body> */}
     </html>
   );
 }
