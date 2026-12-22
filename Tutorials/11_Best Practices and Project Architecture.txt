@@ -9,13 +9,13 @@ Now let's understand how to organize a real-world Next.js application.
             src/
             │
             ├── app/
-            │   ├── auth/
+            │   ├──(auth)/
             │   │   ├── login/
             │   │   │   └── page.tsx
             │   │   └── register/
             │   │       └── page.tsx
             │   │
-            │   ├── dashboard/
+            │   ├──(dashboard)  /
             │   │   ├── layout.tsx
             │   │   └── dashboard/
             │   │       └── page.tsx
@@ -64,8 +64,47 @@ Now let's understand how to organize a real-world Next.js application.
         3. features/ : Contains functionality grouped by business domain.
                        For example, all interview-related functionality can be inside features/interview.
 
-        4. lib/ : Contains common utilities and infrastructure code.
+        4. lib/ : Contains common utilities, helper functions and infrastructure code.
 
         5. hooks/ : Contains reusable custom React hooks.
 
         6. types/ : Contains shared TypeScript definitions.
+
+
+12.2 What are Route Groups?
+---------------------------
+    > Notice this folder: (auth)/
+        The parentheses indicate a Route Group.
+
+    > Route Groups allow us to organize routes without changing their URL.
+        Example:
+             app/
+                (auth)/
+                    login/
+                        page.tsx
+                    register/
+                        page.tsx
+
+
+        The resulting URLs are:
+                    /login
+                    /register
+    
+    > Note: The (auth) folder does not appear in the URL.
+
+    > We can use different layouts for different route groups.
+
+    Important:
+        app/
+        ├── (marketing)/
+        │   ├── about/page.tsx      -> /about
+        │   └── blog/page.tsx       -> /blog
+        └── shop/
+            ├── cart/page.tsx       -> shop/cart     //without route group need to include /shop in url, it shop was like this (shop)/ then /cart and /account
+            └── account/page.tsx    -> shop/account
+
+    Note: the parentheses ( ) are strictly necessary to create a route group in Next.js
+
+                  Folder Path                        Resulting URL	                Behavior
+                app/marketing/about/page.tsx	  /marketing/about	          Standard route segment (included in URL)
+                app/(marketing)/about/page.tsx	  /about	                  Route group (omitted from URL)
