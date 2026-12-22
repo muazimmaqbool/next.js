@@ -108,3 +108,48 @@ Now let's understand how to organize a real-world Next.js application.
                   Folder Path                        Resulting URL	                Behavior
                 app/marketing/about/page.tsx	  /marketing/about	          Standard route segment (included in URL)
                 app/(marketing)/about/page.tsx	  /about	                  Route group (omitted from URL)
+
+
+12.3 What are metadata and SEO?
+-------------------------------
+    > Next.js provides a metadata API to configure page titles and descriptions.
+
+        Example:
+            import type { Metadata } from "next";
+
+            export const metadata: Metadata = {
+                    title: "AI Interview Assistant",
+                    description: "Prepare for interviews using AI"
+            };
+
+            export default function Home() {
+                return <h1>AI Interview Assistant</h1>;
+            }
+
+            Next.js generates the appropriate HTML metadata.
+
+    > For dynamic pages, we can use generateMetadata():
+        import type { Metadata } from "next";
+
+        interface Props {
+            params: Promise<{id: string;}>;
+        }
+
+        export async function generateMetadata({params}: Props): Promise<Metadata> {
+
+            const { id } = await params;
+
+            return {
+                title: `Product ${id}`,
+                description: `Details of product ${id}`
+            };
+        }
+
+        export default async function ProductPage({params}: Props) {
+            const { id } = await params;
+
+            return <h1>Product {id}</h1>;
+        }
+
+
+        This is useful when each product or blog article needs its own SEO information.
