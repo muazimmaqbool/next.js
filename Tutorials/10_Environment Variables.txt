@@ -1,0 +1,111 @@
+Module 10 – Environment Variables
+*********************************
+Environment variables allow us to store configuration values outside our source code.
+Examples:
+    - API keys.
+    - Database connection strings.
+    - JWT secrets.
+    - External API URLs.
+    - AI provider credentials.
+
+
+10.1 Why do we need environment variables?
+------------------------------------------
+    > Suppose we have: const apiKey = "my-secret-api-key";
+
+    > This is a bad practice because:
+        - Secrets can accidentally be committed to GitHub.
+        - Different environments need different configurations.
+        - Changing secrets requires changing source code.
+    
+    > Instead, we use environment variables.
+
+
+10.2 Creating .env.local:
+-------------------------
+    > Create this file in the root directory: .env.local
+    > Add:
+        GOOGLE_GENAI_API_KEY=your_api_key
+        GEMINI_MODEL=your_supported_model
+        DATABASE_URL=your_database_url
+        JWT_SECRET=your_secret
+
+    > Access them in server-side code:
+        const apiKey = process.env.GOOGLE_GENAI_API_KEY;
+
+    > For example:
+        const databaseUrl = process.env.DATABASE_URL;
+
+
+10.3 What is NEXT_PUBLIC?
+-------------------------
+    By default, environment variables are only available to server-side code.
+    But sometimes we need public configuration on the client.
+    For that, Next.js supports the NEXT_PUBLIC_ prefix.
+
+    Example: NEXT_PUBLIC_API_URL=https://api.example.com
+
+    Access it:
+        "use client";
+        const apiUrl = process.env.NEXT_PUBLIC_API_URL;
+
+    Difference:
+        Variable	            Available in browser bundle?
+        DATABASE_URL	            No
+        JWT_SECRET	                No
+        GOOGLE_GENAI_API_KEY	    No
+        NEXT_PUBLIC_API_URL	        Yes
+
+    Security warning:
+        Never use NEXT_PUBLIC_ for:
+            - API keys.
+            - Database credentials.
+            - JWT secrets.
+            - Private tokens.
+            - Any confidential information.
+
+    Public environment variables are exposed to the browser bundle.
+
+
+10.4 Environment files:
+-----------------------
+    Common environment files:
+        File	                        Purpose
+        .env	                General environment configuration
+        .env.local	            Local development configuration
+        .env.development	    Development-specific configuration
+        .env.production	        Production-specific configuration
+        .env.test	            Test environment configuration
+
+    > Next.js has defined loading priorities for these files.
+        For example, .env.local takes precedence over .env  
+
+10.5 Git security:
+------------------
+    Add environment files to .gitignore:
+        .env
+        .env.local
+        .env.development
+        .env.production
+        .env.test
+
+    Important:
+        Usually, we commit an .env.example file:
+            GOOGLE_GENAI_API_KEY=
+            GEMINI_MODEL=
+            DATABASE_URL=
+            JWT_SECRET=
+
+    This helps other developers understand which variables they need to configure.
+
+
+10.6 Important production concept:
+----------------------------------
+    In deployment platforms such as Vercel, environment variables are configured in the project's settings.
+
+    You should configure separate values for:
+        - Development.
+        - Preview.
+        - Production.
+        
+    Also remember that changing environment variables generally requires a new deployment or server restart to take effect.
