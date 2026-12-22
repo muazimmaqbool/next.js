@@ -107,5 +107,8 @@ Examples:
         - Development.
         - Preview.
         - Production.
-        
+
     Also remember that changing environment variables generally requires a new deployment or server restart to take effect.
+
+
+-> Official Docs: https://nextjs.org/docs/app/guides/environment-variables?utm_source=chatgpt.com

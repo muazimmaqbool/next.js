@@ -1,0 +1,71 @@
+Module 12 – Next.js Best Practices and Project Architecture
+***********************************************************
+Now let's understand how to organize a real-world Next.js application.
+
+
+12.1 Recommended folder structure:
+----------------------------------
+    For a medium-to-large application, you can follow this structure:
+            src/
+            │
+            ├── app/
+            │   ├── auth/
+            │   │   ├── login/
+            │   │   │   └── page.tsx
+            │   │   └── register/
+            │   │       └── page.tsx
+            │   │
+            │   ├── dashboard/
+            │   │   ├── layout.tsx
+            │   │   └── dashboard/
+            │   │       └── page.tsx
+            │   │
+            │   ├── api/
+            │   │   └── generate/
+            │   │       └── route.ts
+            │   │
+            │   ├── layout.tsx
+            │   ├── page.tsx
+            │   └── globals.css
+            │
+            ├── components/
+            │   ├── common/
+            │   ├── forms/
+            │   └── layout/
+            │
+            ├── features/
+            │   ├── interview/
+            │   │   ├── components/
+            │   │   ├── services/
+            │   │   ├── actions.ts
+            │   │   └── types.ts
+            │   │
+            │   └── users/
+            │       ├── components/
+            │       ├── services/
+            │       └── types.ts
+            │
+            ├── lib/
+            │   ├── db.ts
+            │   ├── auth.ts
+            │   └── utils.ts
+            │
+            ├── hooks/
+            │
+            └── types/
+
+
+    -> Why organize the application this way? 
+    
+        1. app/ : Contains routing-related files and route-specific layouts.
+
+        2. components/ : Contains reusable UI components. 
+
+        3. features/ : Contains functionality grouped by business domain.
+                       For example, all interview-related functionality can be inside features/interview.
+
+        4. lib/ : Contains common utilities and infrastructure code.
+
+        5. hooks/ : Contains reusable custom React hooks.
+
+        6. types/ : Contains shared TypeScript definitions.
