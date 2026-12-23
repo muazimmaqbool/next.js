@@ -161,3 +161,120 @@ Next.js provides a built-in Image component from "next/image" that offers severa
         - Background images.
         - Blog thumbnails.
         - Profile covers.
+
+
+13.6 Responsive images using sizes:
+----------------------------------
+    Suppose an image occupies:
+        - 100% width on mobile.
+        - 50% width on tablets.
+        - 33% width on desktop.
+
+    We can specify this using sizes.
+        <Image
+            src="/images/product.png"
+            alt="Product"
+            fill
+            sizes="(max-width: 768px) 100vw,
+                    (max-width: 1200px) 50vw,
+                    33vw"
+        />
+
+    What is sizes?
+     It tells the browser approximately how much screen width the image will occupy at different viewport sizes, 
+     allowing it to select a suitable image from the generated responsive image candidates.
+
+    This helps prevent unnecessarily large images from being downloaded.
+
+
+13.7 Lazy loading:
+------------------
+    Lazy loading means images are loaded when they are close to entering the viewport rather than loading all images immediately.
+
+    Next.js Image uses lazy loading by default.
+
+        Example:
+            <Image
+                src="/images/product.png"
+                alt="Product"
+                width={400}
+                height={300}
+                loading="lazy"
+            />
+
+    When should we use it?
+        - Product lists.
+        - Blog cards.
+        - Images below the fold.
+        - Long pages with many images.
+
+    For the main visible image, you may want it to load immediately.
+
+
+13.8 Preloading important images:
+---------------------------------
+    Suppose you have a hero image at the top of your homepage.
+    You want the browser to start loading it early.
+
+    In current Next.js versions:
+        <Image
+            src="/images/hero.png"
+            alt="Hero image"
+            width={1200}
+            height={600}
+            preload
+        />
+
+    preload tells Next.js to preload that image.
+    Use it selectively for an important Largest Contentful Paint (LCP) image.
+
+    Important: In Next.js 16, the older priority prop is deprecated in favor of preload.
+
+    ->//loading="lazy" , using both preload and loading lazy will throw error:
+            // has both "preload" and "loading='lazy'" properties. Only one should be used.
+
+
+13.9 Quality:
+-------------
+    We can control the quality of optimized images.
+        <Image
+            src="/images/product.png"
+            alt="Product"
+            width={500}
+            height={300}
+            quality={80}
+        />
+
+    - Higher quality generally means larger file sizes.
+    - Lower quality generally means smaller file sizes.
+
+    The default quality is 75.
+    Don't increase quality unnecessarily.
+
+
+13.10 When should we use img vs Image?
+--------------------------------------
+            HTML img	                                Next.js Image
+        Native HTML element	                        Next.js component
+        No built-in image optimization	            Built-in image optimization
+        Browser handles loading	                    Supports lazy loading and preloading
+        You manage responsive sizing	            Supports responsive image candidates
+        No Next.js remote host configuration	    Remote sources need configuration when using the default optimizer
+
+    For most application images, prefer next/image.
+    An ordinary img can still be appropriate for special cases where you deliberately want native browser behavior.
+
+
+Quick Revision – Image Optimization:
+------------------------------------
+    Feature	                    Purpose
+    next/image	            Image optimization
+    width / height	        Define intrinsic dimensions and reserve aspect ratio
+    fill	                Fill parent container
+    sizes	                Help browser select appropriate responsive image
+    "loading=""lazy"""	    Defer loading
+    preload	                Preload important image
+    quality	                Control image quality
+    remotePatterns	        Allow external image sources
+    objectFit	            Control image scaling and cropping
+    placeholder="blur"	    Show blurred placeholder while loading
