@@ -278,3 +278,24 @@ Quick Revision – Image Optimization:
     remotePatterns	        Allow external image sources
     objectFit	            Control image scaling and cropping
     placeholder="blur"	    Show blurred placeholder while loading
+
+
+Interview questions:
+---------------------
+QUE 1: Why do we use the Next.js Image component?
+ANS : It provides image optimization, responsive image delivery, lazy loading and layout stability.
+
+QUE 2: What is the difference between width/height and fill?
+ANS : Width and height specify the image's intrinsic dimensions, while fill makes the image occupy its positioned parent container.
+
+QUE 3: What is lazy loading?
+ANS : Lazy loading delays loading images until they approach the visible viewport.
+
+QUE 4: Why do we use remotePatterns?
+ANS : To specify which external image sources are allowed when using the Next.js default image optimizer.
+
+QUE 5: What is the purpose of sizes?
+ANS : It tells the browser the expected rendered width of a responsive image so it can choose an appropriate image size.
+
+QUE 6: How can we prevent layout shifts when images load?
+ANS : Provide width and height, or use fill inside a container with a defined size or aspect ratio.
