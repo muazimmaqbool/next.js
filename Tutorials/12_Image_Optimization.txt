@@ -114,7 +114,7 @@ Next.js provides a built-in Image component from "next/image" that offers severa
 
         This allows images from the specified host and path.
         Important: Restart your development server after changing Next.js configuration.
-        
+
         Example it did for cloudinary:
             images: {
                 remotePatterns: [
@@ -125,3 +125,39 @@ Next.js provides a built-in Image component from "next/image" that offers severa
                 }
                 ]
             }
+
+
+13.5 Using fill:
+----------------
+    Sometimes we don't know the image dimensions in advance, or we want an image to fill a container.
+
+    We can use the fill prop.
+
+    Example:
+        import Image from "next/image";
+
+        export default function Home() {
+            return (
+                <div className="relative w-[400px] h-[300px]">
+                    <Image
+                        src="/images/product.png"
+                        alt="Product"
+                        fill
+                        style={{ objectFit: "cover" }}
+                    />
+                </div>
+            );
+        }
+
+
+    Important points:
+        - fill makes the image fill its parent container.
+        - The parent must have positioning such as relative.
+        - objectFit: "cover" fills the container and crops the image if necessary.
+        - objectFit: "contain" displays the entire image without cropping.
+   
+    When to use it?
+        - Product cards.
+        - Background images.
+        - Blog thumbnails.
+        - Profile covers.
