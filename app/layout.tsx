@@ -43,7 +43,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <Link href={"/dashboard"}>Dashboard</Link> |
             <Link href="/csr_ssr">CSR and SSR</Link> |
             <Link href="/users">Users</Link> |
-            <Link href="myImages">Images</Link>
+            <Link href="myImages">Images</Link> |
+            <Link href="/login">Login</Link> |
+            <Link href="/register">Register</Link>
+            {/** login and rester routes can be accessed /login and /register because their parent folder (auth)  is route group */}
           </nav>
           {/* <p>Current path/route: <GetCurrentRoute/></p> */}
 

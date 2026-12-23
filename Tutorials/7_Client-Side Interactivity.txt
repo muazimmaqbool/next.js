@@ -139,6 +139,8 @@ Module 7 – Client-Side Interactivity
         
         > Use useRouter from next/navigation when working with the App Router.
 
+    Note: Yes, router.push and all router.replace(), etc can only be used inside Client Components in Next.js.
+            Because the useRouter hook relies on browser state and client-side interactivity, Next.js restricts it to files marked with the
 
 7.5 When should we use Client Components?
 -----------------------------------------
