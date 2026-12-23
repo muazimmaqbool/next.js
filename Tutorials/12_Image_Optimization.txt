@@ -74,3 +74,54 @@ Next.js provides a built-in Image component from "next/image" that offers severa
             width={500}
             height={300}
         />
+
+
+13.4 Remote images:
+-------------------
+    Sometimes images come from external URLs, such as:
+        - Cloudinary.
+        - AWS S3.
+        - Other image hosting services.
+        - External APIs.
+
+    Example:
+        <Image
+            src="https://example.com/product.png"
+            alt="Product"
+            width={500}
+            height={300}
+        />
+
+        However, Next.js requires you to configure permitted remote image hosts.
+
+            In next.config.ts:
+            import type { NextConfig } from "next";
+
+            const nextConfig: NextConfig = {
+                images: {
+                    remotePatterns: [
+                    {
+                        protocol: "https",
+                        hostname: "example.com",
+                        pathname: "/**"
+                    }
+                    ]
+                }
+            };
+
+
+        export default nextConfig;
+
+        This allows images from the specified host and path.
+        Important: Restart your development server after changing Next.js configuration.
+        
+        Example it did for cloudinary:
+            images: {
+                remotePatterns: [
+                {
+                    protocol: "https",
+                    hostname: "res.cloudinary.com",
+                    pathname: "/**"
+                }
+                ]
+            }
