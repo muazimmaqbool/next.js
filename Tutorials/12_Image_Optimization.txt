@@ -29,10 +29,11 @@ Next.js provides a built-in Image component from "next/image" that offers severa
 
     > Use Next.js Image:
         import Image from "next/image";
+        import laptopImage from "@/public/images/testImage.jpg"
         export default function Home() {
             return (
                 <Image
-                    src="/images/product.png"
+                    src={laptopImage}
                     alt="Product"
                     width={500}
                     height={300}
@@ -53,3 +54,23 @@ Next.js provides a built-in Image component from "next/image" that offers severa
             3. Lazy loading by default for images outside the initial loading priority.
             4. Prevention of layout shifts through image dimensions.
             5. Responsive image delivery.
+
+
+13.3 Local images:
+------------------
+    If an image is stored inside the public folder:
+        public/
+            images/
+                laptop.png
+                phone.png
+
+
+    You can access it like this:
+     import laptopImage from "@/public/images/testImage.jpg"
+     then in return:
+        <Image
+           src={laptopImage}
+            alt="Laptop"
+            width={500}
+            height={300}
+        />
