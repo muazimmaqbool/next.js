@@ -1,0 +1,47 @@
+Route Groups in Next.js
+***********************
+    > Route Groups let you organize routes into folders without changing the URL.
+    > You create a route group by wrapping a folder name in parentheses: (folderName).
+
+1. Example folder structure:
+----------------------------
+    app/
+    ├── (auth)/
+    │   ├── login/
+    │   │   └── page.tsx
+    │   └── register/
+    │       └── page.tsx
+    │
+    ├── (dashboard)/
+    │   ├── dashboard/
+    │   │   └── page.tsx
+    │   └── settings/
+    │       └── page.tsx
+    │
+    └── page.tsx
+
+
+2. What will the URLs be?
+-------------------------
+    File path	                            URL
+    (auth)/login/page.tsx	            /login
+    (auth)/register/page.tsx	        /register
+    (dashboard)/dashboard/page.tsx	    /dashboard
+    (dashboard)/settings/page.tsx	    /settings
+    
+    Notice that (auth) and (dashboard) do not appear in the URL.
+
+
+3. Why use Route Groups?
+------------------------
+    - Organize related routes.
+    - Separate authentication pages from dashboard pages.
+    - Apply different layouts to different sections.
+    - Keep your project structure clean.
+
+
+QUE: Interview question: What are Route Groups in Next.js?
+ANS:
+    Route Groups are folders created using parentheses that help organize routes and apply separate layouts without affecting the URL.
+
+Remember: Parentheses are the key: (auth), (dashboard), (admin).
