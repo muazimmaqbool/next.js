@@ -1,0 +1,55 @@
+Module 12 – Image Optimization in Next.js
+*****************************************
+Image optimization is an important feature in Next.js that helps improve application performance, loading speed and user experience.
+Next.js provides a built-in Image component from "next/image" that offers several optimization features.
+
+
+13.1 Why do we need image optimization?
+---------------------------------------
+    Suppose you have an e-commerce application displaying 50 product images.
+
+    If images are too large:
+        - Pages take longer to load.
+        - More bandwidth is consumed.
+        - Mobile users may experience slow loading.
+        - Layout shifts can occur while images load.
+        - Core Web Vitals and user experience can suffer.
+
+    Next.js helps address these problems through its Image component.
+
+
+13.2 Using the Image component:
+-------------------------------
+    > Instead of using a normal HTML <img> tag:
+        <img
+            src="/images/product.png"
+            alt="Product"
+        />
+
+
+    > Use Next.js Image:
+        import Image from "next/image";
+        export default function Home() {
+            return (
+                <Image
+                    src="/images/product.png"
+                    alt="Product"
+                    width={500}
+                    height={300}
+                />
+            );
+        }
+
+    Here:
+        - Image is imported from next/image.
+        - src specifies the image location.
+        - alt describes the image.
+        - width and height specify its intrinsic dimensions.
+
+    Why use Image instead of img?
+        The Next.js Image component provides features such as:
+            1. Image resizing and optimization.
+            2. Modern image formats such as WebP and AVIF when supported and configured.
+            3. Lazy loading by default for images outside the initial loading priority.
+            4. Prevention of layout shifts through image dimensions.
+            5. Responsive image delivery.

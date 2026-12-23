@@ -1,9 +1,9 @@
-Module 12 – Next.js Best Practices and Project Architecture
+Module 11 – Next.js Best Practices and Project Architecture
 ***********************************************************
 Now let's understand how to organize a real-world Next.js application.
 
 
-12.1 Recommended folder structure:
+11.1 Recommended folder structure:
 ----------------------------------
     For a medium-to-large application, you can follow this structure:
             src/
@@ -71,7 +71,7 @@ Now let's understand how to organize a real-world Next.js application.
         6. types/ : Contains shared TypeScript definitions.
 
 
-12.2 What are Route Groups?
+11.2 What are Route Groups?
 ---------------------------
     > Notice this folder: (auth)/
         The parentheses indicate a Route Group.
@@ -110,7 +110,7 @@ Now let's understand how to organize a real-world Next.js application.
                 app/(marketing)/about/page.tsx	  /about	                  Route group (omitted from URL)
 
 
-12.3 What are metadata and SEO?
+11.3 What are metadata and SEO?
 -------------------------------
     > Next.js provides a metadata API to configure page titles and descriptions.
 
@@ -155,7 +155,7 @@ Now let's understand how to organize a real-world Next.js application.
         This is useful when each product or blog article needs its own SEO information.
 
 
-12.4 Performance best practices:
+11.4 Performance best practices:
 --------------------------------
     Here are some important practices:
         Practice	                                    Why?
@@ -170,7 +170,7 @@ Now let's understand how to organize a real-world Next.js application.
         Use loading UI	                            Improve perceived loading experience
 
 
-12.5 Important security practices:
+11.5 Important security practices:
 ----------------------------------
     1. Never expose private API keys.
     2. Validate all incoming requests.
