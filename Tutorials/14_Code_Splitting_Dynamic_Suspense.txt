@@ -1,0 +1,67 @@
+Code Splitting in Next.js:
+**************************
+    Code Splitting means breaking your application's JavaScript bundle into smaller chunks instead of loading all the JavaScript at once.
+
+    This improves initial page load and performance.
+
+        How does it work?
+            Suppose your application has three pages:
+            app/
+            ├── page.tsx
+            ├── about/
+            │   └── page.tsx
+            └── dashboard/
+                └── page.tsx
+
+        Next.js automatically splits code by routes.
+            - When a user visits /, Next.js loads the JavaScript needed for that route.
+            - When they visit /about, it loads the code needed for that route.
+            - Dashboard-specific code doesn't need to be included in the initial homepage bundle.
+
+        Why is code splitting useful?
+            - Reduces the initial JavaScript bundle.
+            - Improves page loading performance.
+            - Avoids loading unnecessary code.
+            - Helps large applications stay performant.
+
+        
+Dynamic Imports:
+****************
+    You can also split code manually using dynamic().
+
+    For example, suppose you have a heavy chart component that isn't needed immediately.
+        "use client";
+        import dynamic from "next/dynamic";
+
+        const Chart = dynamic(() => import("@/components/Chart"), {
+            loading: () => <p>Loading chart...</p>,
+        });
+
+        export default function Dashboard() {
+            return (
+                <div>
+                    <h1>Dashboard</h1>
+                    <Chart />
+                </div>
+            );
+        }
+
+    What happens here?
+        1. Next.js creates a separate chunk for Chart.
+        2. The chart code is loaded when the component is needed.
+        3. The loading UI is displayed while it loads.
+
+
+
+Quick revision:
+***************
+    Concept	                        Meaning
+    Automatic splitting	        Next.js splits code by routes
+    Dynamic import	            Load a component separately when needed
+    next/dynamic	            Next.js API for dynamically importing components
+
+
+    -> Interview question: Does Next.js support automatic code splitting?
+       Ans: Yes. Next.js automatically splits JavaScript by route. We can also use next/dynamic to load heavy components separately when needed.
+
+    Remember: Route-based splitting happens automatically; use dynamic imports when you want more control over component loading.
