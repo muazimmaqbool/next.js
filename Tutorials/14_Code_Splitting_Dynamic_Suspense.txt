@@ -51,7 +51,7 @@ Dynamic Imports:
         2. The chart code is loaded when the component is needed.
         3. The loading UI is displayed while it loads.
 
-
+Note: dynamic imports used inside page.tsx of users folder
 
 Quick revision:
 ***************
