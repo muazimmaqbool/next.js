@@ -65,3 +65,43 @@ Quick revision:
        Ans: Yes. Next.js automatically splits JavaScript by route. We can also use next/dynamic to load heavy components separately when needed.
 
     Remember: Route-based splitting happens automatically; use dynamic imports when you want more control over component loading.
+
+
+Does dyanmic Imports and lazy loading same?
+*******************************************
+    > Yes! Dynamic imports in Next.js are similar to React.lazy(). 
+    > Both help with code splitting by loading components when needed instead of including everything in the initial bundle.
+
+    > React.lazy():
+        import { lazy, Suspense } from "react";
+        const Chart = lazy(() => import("./Chart"));
+
+        export default function Dashboard() {
+            return (
+                <Suspense fallback={<p>Loading...</p>}>
+                    <Chart />
+                </Suspense>
+            );
+        }
+
+    > Next.js dynamic():
+        "use client";
+        import dynamic from "next/dynamic";
+
+        const Chart = dynamic(() => import("./Chart"), {
+            loading: () => <p>Loading...</p>,
+        });
+
+        export default function Dashboard() {
+            return <Chart />;
+        }
+
+    > Difference
+        React.lazy()	                    Next.js dynamic()
+        ---------------------------------------------------------
+        React API	                        Next.js API
+        Uses Suspense for fallback	        Supports a loading option
+        Used for lazy loading	            Supports lazy loading and additional Next.js options
+
+    > Remember: React.lazy() and next/dynamic() serve a similar purpose. 
+               In Next.js, prefer next/dynamic when you need Next.js-specific dynamic import features.
