@@ -2,6 +2,7 @@
 //in this component we will fetch the data from API i.e why we made it async
 
 import FilterUsers from "@/components/FilterUsers";
+import { Suspense } from "react";
 
 
 export default async function Users(){
@@ -12,7 +13,9 @@ export default async function Users(){
         <div>
             <h1>Users Fetched</h1>
             <p>List of users available:</p>
-            <FilterUsers users={users}/>
+            <Suspense fallback={<p>Loading users...</p>}>
+                <FilterUsers users={users}/>
+            </Suspense>
         </div>
     )
 }
