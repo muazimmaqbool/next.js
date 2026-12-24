@@ -105,3 +105,69 @@ Does dyanmic Imports and lazy loading same?
 
     > Remember: React.lazy() and next/dynamic() serve a similar purpose. 
                In Next.js, prefer next/dynamic when you need Next.js-specific dynamic import features.
+
+
+So we use suspense in next.js:
+******************************
+    Yes! We use Suspense in Next.js. It is a React feature supported by Next.js.
+
+    It is commonly used for three things:
+        1. Loading UI for async Server Components
+            Suppose a component fetches data and takes time to load.
+
+            import { Suspense } from "react";
+            import Users from "./Users";
+
+            export default function Page() {
+                return (
+                    <div>
+                        <h1>Users</h1>
+
+                        <Suspense fallback={<p>Loading users...</p>}>
+                            <Users />
+                        </Suspense>
+                    </div>
+                );
+            }
+
+        Users.tsx:
+            export default async function Users() {
+                const res = await fetch("https://jsonplaceholder.typicode.com/users");
+                const users = await res.json();
+
+                return <div>{users.length} Users found</div>;
+            }
+
+        What happens?
+        - The page can render without waiting for Users.
+        - The fallback appears while Users is loading.
+        - Once the data is ready, the actual component appears.
+
+
+    2. With dynamic imports
+        "use client";
+        import dynamic from "next/dynamic";
+
+        const Chart = dynamic(() => import("./Chart"), {
+            loading: () => <p>Loading chart...</p>,
+          });
+
+        > You can also use Suspense with next/dynamic:
+            const Chart = dynamic(() => import("./Chart"), {
+                suspense: true,
+            });
+
+
+    Note: However, suspense: true is an older option and is not supported in current Next.js versions. 
+         Use React.lazy() with Suspense when you specifically want that pattern.
+
+    3. With streaming
+        Suspense allows Next.js to stream parts of a page as they become ready instead of waiting for the entire page.
+            Quick revision
+            Feature	                    Purpose
+            Suspense	        Shows fallback while a child is waiting
+            loading.tsx	        Provides route-level loading UI
+            next/dynamic	    Dynamically imports components
+            Streaming	        Sends ready parts of the page progressively
+            
+    Interview answer: Yes, Next.js supports React Suspense. We commonly use it for async Server Components, loading states, and streaming UI.
