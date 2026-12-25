@@ -3,6 +3,7 @@ Caching in Next.js
 Caching is one of the most important concepts in Next.js because it helps your application avoid unnecessary work, reduce database/API requests, and improve performance.
 Let's understand it practically, without going too deep.
 
+-> Official docs: https://nextjs.org/docs/app/getting-started/caching?utm_source=chatgpt.com
 
 1. What is caching?:
 --------------------
@@ -138,3 +139,26 @@ Let's understand it practically, without going too deep.
             - cacheTag() labels cached data.
             - updateTag() immediately expires tagged data in a Server Action.
             - revalidateTag() allows stale data to be served while it is refreshed in the background.
+
+
+6. What about fetch() caching?
+------------------------------
+    You may have seen this syntax in older Next.js tutorials:
+        fetch(url, {
+            cache: "force-cache",
+        });
+
+        Or:
+
+        fetch(url, {
+            cache: "no-store",
+        });
+
+
+    These options still exist.
+        Option	                        Meaning
+        ---------------------------------------------
+        force-cache         Reuse cached response when available
+        no-store	        Fetch fresh data on every request
+
+Note: In Next.js 16, when using Cache Components, prefer "use cache" for explicitly caching functions and components. Without Cache Components, the previous caching model still applies.
