@@ -75,3 +75,66 @@ Let's understand it practically, without going too deep.
         4. Next.js can reuse the cached result on subsequent requests.
 
 
+4. What is cacheLife()?
+-----------------------
+    It controls how long cached content remains fresh.
+        Common profiles:
+            Profile	        Typical use
+            ------------------------------------------
+            seconds	        Frequently changing data
+            minutes	        News feeds
+            hours	        Product listings
+            days	        Blog posts
+            weeks	        Rarely updated content
+
+        Example:
+            "use cache";
+            import { cacheLife } from "next/cache";
+
+            export default async function BlogPage() {
+                cacheLife("days");
+
+                const posts = await getBlogPosts();
+
+                return <div>{/* Render posts */}</div>;
+            }
+
+
+5. What if data changes? — Cache invalidation:
+----------------------------------------------
+    > Imagine you cache a list of products. Then an admin adds a new product.
+    > Your cached list might not contain the new product.
+    > Next.js provides cacheTag() and revalidation functions to handle this.
+
+    Step 1: Add a cache tag:
+    ------------------------
+        import { cacheLife, cacheTag } from "next/cache";
+
+        export async function getProducts() {
+            "use cache";
+
+            cacheLife("hours");
+            cacheTag("products");
+
+            return await db.product.findMany();
+        }
+
+    Step 2: Invalidate the cache after adding a product:
+    ----------------------------------------------------
+        "use server";
+        import { updateTag } from "next/cache";
+
+        export async function addProduct(formData: FormData) {
+            await db.product.create({
+                data: {
+                name: String(formData.get("name")),
+                },
+            });
+
+            updateTag("products");
+        }
+
+        Now the next read gets fresh product data.
+            - cacheTag() labels cached data.
+            - updateTag() immediately expires tagged data in a Server Action.
+            - revalidateTag() allows stale data to be served while it is refreshed in the background.
