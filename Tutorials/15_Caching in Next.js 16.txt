@@ -5,6 +5,8 @@ Let's understand it practically, without going too deep.
 
 -> Official docs: https://nextjs.org/docs/app/getting-started/caching?utm_source=chatgpt.com
 
+-> Check: page.tsx of cache folder
+
 1. What is caching?:
 --------------------
     Caching means storing the result of an operation so that Next.js can reuse it instead of doing the same work again.

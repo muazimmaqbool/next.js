@@ -9,9 +9,12 @@ type Todo = {
 export default async function CacheWorking() {
   "use cache";
   cacheLife("hours");
+
+  console.log("Fetching todos...");
   
   const response = await fetch("https://jsonplaceholder.typicode.com/todos");
   const todos: Todo[] = await response.json();
+
   return (
     <div>
       <h1>Cache in next.js</h1>
