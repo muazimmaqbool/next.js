@@ -1,0 +1,33 @@
+Caching in Next.js
+******************
+Caching is one of the most important concepts in Next.js because it helps your application avoid unnecessary work, reduce database/API requests, and improve performance.
+Let's understand it practically, without going too deep.
+
+
+1. What is caching?:
+--------------------
+    Caching means storing the result of an operation so that Next.js can reuse it instead of doing the same work again.
+    For example:
+        Imagine your page fetches 1,000 products from an API.
+            - First request: Next.js fetches the products.
+            - Later requests: it can reuse cached data when caching is configured.
+            - Result: fewer API calls and faster responses.
+
+
+2. The new caching model in Next.js 16:
+---------------------------------------
+    Next.js 16 introduces Cache Components.
+    To use this model in an existing project, enable it in next.config.ts:
+            import type { NextConfig } from "next";
+            const nextConfig: NextConfig = {
+                cacheComponents: true,
+                partialPrefetching: true,
+            };
+            export default nextConfig;
+
+    -> New projects created with recommended defaults already have these features enabled.
+
+    -> Mostly setup is done by default  in next.js 16
+
+
+
