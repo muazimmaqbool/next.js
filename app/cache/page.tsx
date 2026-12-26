@@ -10,9 +10,10 @@ export default async function CacheWorking() {
   "use cache";
   cacheLife("hours");
 
-  console.log("Fetching todos...");
-  
-  const response = await fetch("https://jsonplaceholder.typicode.com/todos");
+  const fetchedAt = new Date().toISOString();
+  console.log("Fetching todos...", fetchedAt); // will be logged but time will be same
+ 
+  const response = await fetch("https://jsonplaceholder.typicode.com/todos",);
   const todos: Todo[] = await response.json();
 
   return (
