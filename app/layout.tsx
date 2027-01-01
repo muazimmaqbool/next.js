@@ -47,7 +47,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             {/** login and rester routes can be accessed /login and /register because their parent folder (auth)  is route group */}
             <Link href="/login">Login</Link> |
             <Link href="/register">Register</Link> |
-            <Link href="/cache">Cache</Link>
+            <Link href="/cache">Cache</Link> 
+            <Link href="/nestedRoutes">Nested Routes</Link> |
             
           </nav>
           {/* <p>Current path/route: <GetCurrentRoute/></p> */}

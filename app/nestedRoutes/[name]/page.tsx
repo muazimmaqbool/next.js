@@ -3,7 +3,7 @@ type studentsPageProps = {
 };
 
 //route: /nestedRoutes/zaid
-export default async function StuentsList({ params }: studentsPageProps) {
+export default async function StudentsList({ params }: studentsPageProps) {
   const students = [
     { id: 1, name: "Ayaan", age: 20, marks: 85 },
     { id: 2, name: "Zaid", age: 21, marks: 92 },
@@ -20,7 +20,7 @@ export default async function StuentsList({ params }: studentsPageProps) {
   }
   return(
     <div>
-        <h1>Student {student.name}</h1>
+        <h1>Name: {student.name}</h1>
         <p>Marks: {student.marks}</p>
     </div>
   )
