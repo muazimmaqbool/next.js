@@ -12,11 +12,17 @@ const students = [
   ];
 export default function NestedRoutesPage() {
   const [student, setStudent] = useState("");
+  const[age,setage]=useState("")
   const router = useRouter();
 
   const handleSubmit = () => {
     if (!student.trim()) return;
-    router.push(`nestedRoutes/${student}`);
+    if(student.trim() && age.trim()){
+      router.push(`/nestedRoutes/${student}/${age}`);
+    }
+    if(student.trim() && !age.trim()){
+      router.push(`/nestedRoutes/${student}`);
+    }
   };
   return (
     <div className="flex items-center gap-4">
@@ -32,6 +38,13 @@ export default function NestedRoutesPage() {
           </option>
         ))}
       </select>
+      <label>Age:</label>
+       <input
+        type="number"
+        placeholder="Enter age  "
+        value={age}
+        onChange={(e) => setage(e.target.value)}
+      />
       <button className="bg-blue-500 text-white px-4 py-2 rounded-md" onClick={handleSubmit}>
         View Student
       </button>
