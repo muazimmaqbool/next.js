@@ -15,8 +15,7 @@ export default function NestedRoutesPage() {
   const[age,setage]=useState("")
   const router = useRouter();
   const pathName=usePathname();
-  //
-  console.log("Current route:", pathName); // Log the current route to the console
+  //console.log("Current route:", pathName); // Log the current route to the console
 
   const handleSubmit = () => {
     if (!student.trim()) return;

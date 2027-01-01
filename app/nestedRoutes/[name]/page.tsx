@@ -1,3 +1,5 @@
+import BackButton from "@/components/BackButton";
+
 type studentsPageProps = {
   params: Promise<{ name: string }>;
 };
@@ -22,6 +24,7 @@ export default async function StudentsList({ params }: studentsPageProps) {
     <div>
         <h1>Name: {student.name}</h1>
         <p>Marks: {student.marks}</p>
+        <BackButton/>
     </div>
   )
 }

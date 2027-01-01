@@ -1,3 +1,5 @@
+import BackButton from "@/components/BackButton";
+
 type nameAgeProps={
     params:Promise<{name:string,age:string}>
 }
@@ -29,6 +31,7 @@ export default async function NameAge({params}:nameAgeProps) {
         <h1>Student {student.name}</h1>
         <p>Age: {student.age}</p>
         <p>Marks : {student.marks}</p>
+        <BackButton/>
     </div>
   )
 }
