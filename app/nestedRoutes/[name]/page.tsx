@@ -18,7 +18,7 @@ export default async function StudentsList({ params }: studentsPageProps) {
 
   const student=students.find((u)=>u.name.toLocaleLowerCase()===name.toLocaleLowerCase())
   if(!student){
-    return(<h1>Student not found</h1>)
+    return(<h1>Student not found, <BackButton/></h1>)
   }
   return(
     <div>

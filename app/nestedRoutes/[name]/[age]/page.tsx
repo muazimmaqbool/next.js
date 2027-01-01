@@ -24,7 +24,7 @@ export default async function NameAge({params}:nameAgeProps) {
 
   const student=students.find((std)=>std.name.toLocaleLowerCase()===name.toLocaleLowerCase() && std.age.toString()===age);
    if(!student){
-    return(<h1>Student not found</h1>)
+    return(<h1>Student not found, <BackButton/></h1>)
   }
   return(
     <div>
