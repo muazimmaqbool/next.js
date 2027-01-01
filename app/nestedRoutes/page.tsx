@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-
+import { usePathname } from "next/navigation"
 const students = [
     { id: 1, name: "Ayaan", age: 20, marks: 85 },
     { id: 2, name: "Zaid", age: 21, marks: 92 },
@@ -14,14 +14,17 @@ export default function NestedRoutesPage() {
   const [student, setStudent] = useState("");
   const[age,setage]=useState("")
   const router = useRouter();
+  const pathName=usePathname();
+  //
+  console.log("Current route:", pathName); // Log the current route to the console
 
   const handleSubmit = () => {
     if (!student.trim()) return;
     if(student.trim() && age.trim()){
-      router.push(`/nestedRoutes/${student}/${age}`);
+      router.push(`${pathName}/${student}/${age}`); // or router.push(`/nestedRoutes/${student}/${age}`);
     }
     if(student.trim() && !age.trim()){
-      router.push(`/nestedRoutes/${student}`);
+      router.push(`${pathName}/${student}`); // or router.push(`/nestedRoutes/${student}`);
     }
   };
   return (
